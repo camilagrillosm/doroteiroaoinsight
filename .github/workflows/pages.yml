@@ -1,0 +1,55 @@
+name: Publica no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Confere a configuração do Pages
+        id: config
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pages" > pages.json || echo '{}' > pages.json
+          cat pages.json
+          echo "build_type=$(jq -r '.build_type // "none"' pages.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Aviso quando o Pages não usa GitHub Actions
+        if: steps.config.outputs.build_type != 'workflow'
+        run: |
+          echo "::warning::O GitHub Pages está com origem '${{ steps.config.outputs.build_type }}'. Para este workflow publicar o site, escolha 'GitHub Actions' em Settings > Pages > Source."
+
+      - uses: actions/checkout@v4
+        if: steps.config.outputs.build_type == 'workflow'
+
+      - name: Monta a pasta do site
+        if: steps.config.outputs.build_type == 'workflow'
+        run: |
+          mkdir _site
+          cp index.html .nojekyll _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.config.outputs.build_type == 'workflow'
+        with:
+          path: _site
+
+      - name: Publica
+        id: deployment
+        if: steps.config.outputs.build_type == 'workflow'
+        uses: actions/deploy-pages@v4
