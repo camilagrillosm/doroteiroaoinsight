@@ -9,8 +9,18 @@
 <meta property="og:title" content="Do roteiro ao insight: até onde delegar à IA">
 <meta property="og:description" content="Site acadêmico interativo sobre o futuro do profissional de pesquisa e consumer insights na era da inteligência artificial.">
 <meta property="og:locale" content="pt_BR">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xSnQqc1Q2UBbDmI6NLOrkBqCvLuQLGWmTiXvEPJFRFM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+/* Fontes servidas pelo próprio site (SIL Open Font License; ver fonts/). */
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/space-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/space-mono-latin-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/space-mono-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-style:italic;font-weight:700;font-display:swap;src:url("fonts/space-mono-latin-700-italic.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/dm-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/dm-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/dm-sans-latin-700-normal.woff2") format("woff2")}
+</style>
 <style>
 /* Identidade dos artefatos originais: laranja, azul-acinzentado, fundo gelo, tinta petróleo; Space Mono + DM Sans. */
 :root{--bg:#e6f9fd;--orange:#ff4a1c;--orange-soft:#ffc2a6;--sky:#a7d4de;--ink:#2d5f6a;--white:#fff;--display:"Space Mono",ui-monospace,Menlo,monospace;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--top:64px;color-scheme:light}
@@ -1208,7 +1218,7 @@ function showView(name) {
 function route() {
   var h = location.hash.replace("#", "");
   closePanel();
-  if (MAPS[h]) {
+  if (Object.prototype.hasOwnProperty.call(MAPS, h)) {
     showView("map"); renderMap(h);
     window.scrollTo(0, 0);
     document.title = "Mapa " + (MAP_KEYS.indexOf(h) + 1) + " · Do roteiro ao insight";

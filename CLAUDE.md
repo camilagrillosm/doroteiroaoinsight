@@ -9,7 +9,9 @@ doroteiroaoinsight ("do roteiro ao insight"): site acadêmico estático sobre o 
 - Tudo está em `index.html` (HTML, CSS e JavaScript juntos, sem build nem dependências).
 - Publicado pelo GitHub Pages a partir da `main`, na raiz: https://camilagrillosm.github.io/doroteiroaoinsight/
 - O progresso do visitante fica no `localStorage` do navegador (chave `roteiro-insight-progresso-v1`).
-- Fontes vêm do Google Fonts (Space Mono e DM Sans).
+- Fontes (Space Mono e DM Sans) servidas pelo próprio site, em `fonts/`; não usar recursos de outros domínios.
+- Segurança: ver `docs/seguranca.md`. A CSP do `index.html` lista o hash de cada script; depois de mudar
+  qualquer `<script>`, rodar `python3 scripts/csp.py`. A publicação falha se a CSP estiver desatualizada.
 
 ## Idioma
 
