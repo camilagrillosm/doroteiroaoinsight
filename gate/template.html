@@ -71,7 +71,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 <script>
 (function () {
   "use strict";
-  var SESSION_KEY = "roteiro-insight-key-v1";
+  // A senha é pedida toda vez que a página carrega; nada fica guardado no navegador.
+  // Apaga a chave que versões anteriores guardavam na aba.
+  try { sessionStorage.removeItem("roteiro-insight-key-v1"); } catch (e) {}
   var payload = JSON.parse(document.getElementById("payload").textContent);
   var form = document.getElementById("form");
   var input = document.getElementById("password");
@@ -85,31 +87,23 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
     for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
     return out;
   }
-  function b64(buf) {
-    var s = "", a = new Uint8Array(buf);
-    for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
-    return btoa(s);
-  }
 
   function deriveFromPassword(password) {
     return crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"])
       .then(function (base) {
         return crypto.subtle.deriveKey(
           { name: "PBKDF2", salt: bytes(payload.salt), iterations: payload.iter, hash: "SHA-256" },
-          base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       });
   }
 
   function unlock(key) {
     return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(payload.iv) }, key, bytes(payload.ct))
       .then(function (plain) {
-        return crypto.subtle.exportKey("raw", key).then(function (raw) {
-          try { sessionStorage.setItem(SESSION_KEY, b64(raw)); } catch (e) {}
-          var html = new TextDecoder().decode(plain);
-          document.open();
-          document.write(html);
-          document.close();
-        });
+        var html = new TextDecoder().decode(plain);
+        document.open();
+        document.write(html);
+        document.close();
       });
   }
 
@@ -126,15 +120,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
     fail("Este navegador não consegue abrir o site. Tente outro navegador atualizado.");
     button.disabled = true;
     return;
-  }
-
-  // Mesma aba: se a senha já foi digitada, abre direto.
-  var saved = null;
-  try { saved = sessionStorage.getItem(SESSION_KEY); } catch (e) {}
-  if (saved) {
-    crypto.subtle.importKey("raw", bytes(saved), "AES-GCM", true, ["decrypt"])
-      .then(unlock)
-      .catch(function () { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} });
   }
 
   toggle.addEventListener("click", function () {

@@ -14,7 +14,8 @@ por PBKDF2-SHA256 com 600 mil iterações). O que fica no ar é só a página de
 Sem a senha, não há como ler o site publicado, nem olhando o código-fonte da página.
 
 - A senha fica só no secret `SITE_PASSWORD` do repositório; não está escrita em nenhum arquivo.
-- Depois de digitada, a senha vale até fechar a aba (fica na `sessionStorage`, não no navegador para sempre).
+- A senha é pedida toda vez que a página carrega (inclusive ao recarregar ou abrir um link copiado);
+  nada fica guardado no navegador. Dentro do site, a navegação entre seções não pede a senha de novo.
 - Para trocar a senha: Settings → Secrets and variables → Actions → `SITE_PASSWORD` → Update,
   e depois Actions → "Publica no GitHub Pages" → Run workflow.
 

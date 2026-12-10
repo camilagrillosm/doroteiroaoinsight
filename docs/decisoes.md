@@ -29,3 +29,8 @@ Cada decisão relevante do projeto entra aqui, com data, o que foi decidido e po
 - A senha fica no secret `SITE_PASSWORD`; a publicação falha se ele não existir, para nunca pôr no ar
   um site sem proteção.
 - Limite conhecido: com o repositório público, o `index.html` continua legível no GitHub.
+
+## 2026-12-10: Senha pedida a cada carregamento
+
+- Removido o "lembrar a senha nesta aba" (`sessionStorage`). Abas duplicadas copiavam a chave e abriam o site
+  sem senha. Agora a senha é pedida sempre que a página carrega; a navegação interna continua livre.
