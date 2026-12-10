@@ -33,3 +33,4 @@ outputs/
 .idea/
 .DS_Store
 Thumbs.db
+_site/

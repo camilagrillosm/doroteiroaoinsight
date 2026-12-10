@@ -21,3 +21,11 @@ Cada decisão relevante do projeto entra aqui, com data, o que foi decidido e po
 - Workflow de publicação com permissões mínimas, actions fixadas por hash e conferência da CSP.
 - Dependabot para as actions e SECURITY.md para relatos privados.
 - Detalhes e checklist das configurações da conta em `docs/seguranca.md`.
+
+## 2026-12-10: Acesso por senha
+
+- O site publicado pede senha. Em vez de só esconder a página (o que qualquer um contorna pelo código-fonte),
+  o conteúdo é criptografado na publicação e decifrado no navegador com a senha (AES-256-GCM + PBKDF2).
+- A senha fica no secret `SITE_PASSWORD`; a publicação falha se ele não existir, para nunca pôr no ar
+  um site sem proteção.
+- Limite conhecido: com o repositório público, o `index.html` continua legível no GitHub.

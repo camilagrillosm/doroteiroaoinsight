@@ -34,10 +34,12 @@ jobs:
       - name: Confere a Content Security Policy
         run: python3 scripts/csp.py --check
 
-      - name: Monta a pasta do site
-        run: |
-          mkdir _site
-          cp -r index.html .nojekyll fonts _site/
+      # O site é publicado criptografado com a senha do secret SITE_PASSWORD.
+      # Sem o secret, a publicação falha e o site no ar continua como estava.
+      - name: Monta o site protegido por senha
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: node scripts/build.mjs _site
 
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

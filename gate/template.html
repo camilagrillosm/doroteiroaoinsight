@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do roteiro ao insight · Acesso restrito</title>
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Página de acesso. Mesma identidade do site: laranja, azul-acinzentado, fundo gelo, Space Mono + DM Sans. */
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/space-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-style:italic;font-weight:700;font-display:swap;src:url("fonts/space-mono-latin-700-italic.woff2") format("woff2")}
+@font-face{font-family:"Space Mono";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/space-mono-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/dm-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/dm-sans-latin-700-normal.woff2") format("woff2")}
+:root{--bg:#e6f9fd;--orange:#ff4a1c;--orange-soft:#ffc2a6;--sky:#a7d4de;--ink:#2d5f6a;--white:#fff;--display:"Space Mono",ui-monospace,Menlo,monospace;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.gate{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px clamp(20px,10vw,160px) 90px;color:var(--white);overflow:hidden;background:linear-gradient(180deg,rgba(167,212,222,0) 72%,#e6f9fd 100%),radial-gradient(ellipse 72% 66% at 50% 45%,#ff4a1c 0%,#f5785a 40%,#d9b8b4 70%,#a7d4de 100%)}
+.grid-deco{position:absolute;width:clamp(84px,14vw,190px);opacity:.9;pointer-events:none}
+.grid-deco.tl{top:0;left:0}.grid-deco.br{bottom:0;right:0}
+.grid-deco svg{display:block;width:100%;height:auto}
+.kicker{font-family:var(--display);font-size:12px;font-weight:700;font-style:italic;text-decoration:underline;letter-spacing:.03em;margin:0 0 20px}
+.title{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,5.2vw,72px);line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1000px;text-wrap:balance;text-shadow:0 2px 22px rgba(120,30,0,.14)}
+.card{margin:34px auto 0;width:100%;max-width:460px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);border-radius:24px;padding:24px;backdrop-filter:blur(2px)}
+.card p{margin:0 0 16px;font-size:15.5px;line-height:1.5}
+.lock{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--white);margin-bottom:12px}
+.lock svg{width:22px;height:22px}
+label{display:block;font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:left;margin:0 0 8px 6px}
+.field{display:flex;align-items:center;background:var(--white);border:2.5px solid var(--white);border-radius:999px;padding:4px 4px 4px 18px;box-shadow:0 4px 0 rgba(120,30,0,.18);transition:border-color 160ms}
+.field:focus-within{border-color:var(--ink)}
+.field.error{border-color:var(--orange);animation:shake 360ms}
+input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:var(--display);font-size:16px;color:var(--ink);padding:10px 0}
+.toggle{border:0;background:transparent;cursor:pointer;font-family:var(--display);font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink);padding:10px 12px;border-radius:999px}
+.toggle:hover{color:var(--orange)}
+.btn{margin-top:18px;display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:13.5px;font-weight:700;text-transform:uppercase;cursor:pointer;padding:13px 28px;border-radius:999px;border:2.5px solid var(--white);background:var(--white);color:var(--orange);box-shadow:0 5px 0 rgba(120,30,0,.25);transition:transform 180ms,box-shadow 180ms}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(120,30,0,.25)}
+.btn[disabled]{cursor:progress;opacity:.8;transform:none}
+.card .msg{min-height:1.5em;margin:14px 0 0;font-family:var(--display);font-size:13px;font-weight:700}
+.card .msg.error{color:var(--white);background:var(--orange);display:inline-block;padding:4px 12px;border-radius:999px}
+.rodape{position:absolute;bottom:24px;left:0;right:0;margin:0;font-size:13.5px;font-weight:700;font-style:italic;color:var(--ink);padding:0 20px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:600px){.gate{padding-top:110px}.grid-deco{width:76px}.card{padding:20px 18px}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="gate">
+  <div class="grid-deco tl" aria-hidden="true">{{GRID3}}</div>
+  <div class="grid-deco br" aria-hidden="true">{{GRID2}}</div>
+  <p class="kicker">IA e Aplicações em Ciências Sociais · 4º semestre</p>
+  <h1 class="title">Do roteiro ao insight</h1>
+  <form class="card" id="form" autocomplete="off" novalidate>
+    <span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="#ff4a1c"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 V10.5" fill="none" stroke="#ff4a1c" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <p>Este site é de acesso restrito. Digite a senha para entrar.</p>
+    <label for="password">Senha</label>
+    <div class="field" id="field">
+      <input id="password" name="password" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" required autofocus aria-describedby="msg">
+      <button class="toggle" id="toggle" type="button" aria-pressed="false" aria-controls="password">Mostrar</button>
+    </div>
+    <button class="btn" id="enter" type="submit">Entrar →</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="rodape">Feito por Camila Grillo e Laura Braghetti</p>
+</main>
+
+<script type="application/json" id="payload">{{PAYLOAD}}</script>
+<script>
+(function () {
+  "use strict";
+  var SESSION_KEY = "roteiro-insight-key-v1";
+  var payload = JSON.parse(document.getElementById("payload").textContent);
+  var form = document.getElementById("form");
+  var input = document.getElementById("password");
+  var field = document.getElementById("field");
+  var msg = document.getElementById("msg");
+  var button = document.getElementById("enter");
+  var toggle = document.getElementById("toggle");
+
+  function bytes(b64) {
+    var s = atob(b64), out = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function b64(buf) {
+    var s = "", a = new Uint8Array(buf);
+    for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
+    return btoa(s);
+  }
+
+  function deriveFromPassword(password) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: bytes(payload.salt), iterations: payload.iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+      });
+  }
+
+  function unlock(key) {
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(payload.iv) }, key, bytes(payload.ct))
+      .then(function (plain) {
+        return crypto.subtle.exportKey("raw", key).then(function (raw) {
+          try { sessionStorage.setItem(SESSION_KEY, b64(raw)); } catch (e) {}
+          var html = new TextDecoder().decode(plain);
+          document.open();
+          document.write(html);
+          document.close();
+        });
+      });
+  }
+
+  function fail(text) {
+    msg.textContent = text;
+    msg.className = "msg error";
+    field.classList.remove("error"); void field.offsetWidth; field.classList.add("error");
+    button.disabled = false;
+    button.textContent = "Entrar →";
+    input.select();
+  }
+
+  if (!window.crypto || !crypto.subtle) {
+    fail("Este navegador não consegue abrir o site. Tente outro navegador atualizado.");
+    button.disabled = true;
+    return;
+  }
+
+  // Mesma aba: se a senha já foi digitada, abre direto.
+  var saved = null;
+  try { saved = sessionStorage.getItem(SESSION_KEY); } catch (e) {}
+  if (saved) {
+    crypto.subtle.importKey("raw", bytes(saved), "AES-GCM", true, ["decrypt"])
+      .then(unlock)
+      .catch(function () { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} });
+  }
+
+  toggle.addEventListener("click", function () {
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    toggle.textContent = show ? "Ocultar" : "Mostrar";
+    toggle.setAttribute("aria-pressed", String(show));
+    input.focus();
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var password = input.value;
+    if (!password) { fail("Digite a senha."); return; }
+    button.disabled = true;
+    button.textContent = "Abrindo…";
+    msg.textContent = "";
+    msg.className = "msg";
+    deriveFromPassword(password).then(unlock).catch(function () { fail("Senha incorreta. Tente de novo."); });
+  });
+})();
+</script>
+</body>
+</html>
