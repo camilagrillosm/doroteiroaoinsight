@@ -5,10 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Por padrão, nenhuma permissão. Cada job pede só o que usa.
+permissions: {}
 
 concurrency:
   group: pages
@@ -17,39 +15,34 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Confere a configuração do Pages
-        id: config
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/${{ github.repository }}/pages" > pages.json || echo '{}' > pages.json
-          cat pages.json
-          echo "build_type=$(jq -r '.build_type // "none"' pages.json)" >> "$GITHUB_OUTPUT"
+      # As actions estão fixadas pelo hash do commit, e não pela versão, para que
+      # ninguém consiga trocar o código delas sem passar por um pull request aqui.
+      # O Dependabot (.github/dependabot.yml) propõe as atualizações.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
-      - name: Aviso quando o Pages não usa GitHub Actions
-        if: steps.config.outputs.build_type != 'workflow'
-        run: |
-          echo "::warning::O GitHub Pages está com origem '${{ steps.config.outputs.build_type }}'. Para este workflow publicar o site, escolha 'GitHub Actions' em Settings > Pages > Source."
-
-      - uses: actions/checkout@v4
-        if: steps.config.outputs.build_type == 'workflow'
+      - name: Confere a Content Security Policy
+        run: python3 scripts/csp.py --check
 
       - name: Monta a pasta do site
-        if: steps.config.outputs.build_type == 'workflow'
         run: |
           mkdir _site
-          cp index.html .nojekyll _site/
+          cp -r index.html .nojekyll fonts _site/
 
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.config.outputs.build_type == 'workflow'
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
 
       - name: Publica
         id: deployment
-        if: steps.config.outputs.build_type == 'workflow'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

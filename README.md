@@ -15,6 +15,9 @@ Projeto semestral da disciplina IA e Aplicações em Ciências Sociais (4º seme
 ```
 .
 ├── index.html     # O site inteiro (HTML, CSS e JavaScript num arquivo só)
+├── fonts/         # Fontes do site (servidas pelo próprio site)
+├── scripts/       # csp.py: atualiza a Content Security Policy do index.html
+├── .github/       # Workflow de publicação e Dependabot
 ├── .nojekyll      # Faz o GitHub Pages servir os arquivos sem processá-los
 ├── docs/          # Documentação e decisões do projeto
 ├── .env.example   # Modelo das variáveis de ambiente
@@ -40,7 +43,11 @@ Projeto semestral da disciplina IA e Aplicações em Ciências Sociais (4º seme
 
 ## Publicação
 
-O site é publicado pelo GitHub Pages a partir da branch `main`, na raiz do repositório. Cada merge na `main` atualiza o site em alguns minutos.
+O site é publicado pelo GitHub Pages a partir da branch `main`, na raiz do repositório. Cada merge na `main` atualiza o site em cerca de um minuto, pelo workflow `.github/workflows/pages.yml`.
+
+## Segurança
+
+Veja [docs/seguranca.md](docs/seguranca.md). Ao mudar algum `<script>` do `index.html`, rode `python3 scripts/csp.py`.
 
 ## Fluxo de trabalho
 
