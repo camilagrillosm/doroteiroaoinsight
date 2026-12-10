@@ -14,9 +14,10 @@ Projeto semestral da disciplina IA e Aplicações em Ciências Sociais (4º seme
 
 ```
 .
-├── index.html     # O site inteiro (HTML, CSS e JavaScript num arquivo só)
+├── index.html     # O conteúdo do site (HTML, CSS e JavaScript num arquivo só)
+├── gate/          # Página de senha que abre o site publicado
 ├── fonts/         # Fontes do site (servidas pelo próprio site)
-├── scripts/       # csp.py: atualiza a Content Security Policy do index.html
+├── scripts/       # build.mjs: gera o site protegido; csp.py: atualiza a CSP do index.html
 ├── .github/       # Workflow de publicação e Dependabot
 ├── .nojekyll      # Faz o GitHub Pages servir os arquivos sem processá-los
 ├── docs/          # Documentação e decisões do projeto
@@ -44,6 +45,10 @@ Projeto semestral da disciplina IA e Aplicações em Ciências Sociais (4º seme
 ## Publicação
 
 O site é publicado pelo GitHub Pages a partir da branch `main`, na raiz do repositório. Cada merge na `main` atualiza o site em cerca de um minuto, pelo workflow `.github/workflows/pages.yml`.
+
+O site publicado pede uma senha. O conteúdo é criptografado na publicação com a senha guardada no
+secret `SITE_PASSWORD` (Settings → Secrets and variables → Actions). Para trocar a senha, edite esse
+secret e rode o workflow de novo (aba Actions → Publica no GitHub Pages → Run workflow).
 
 ## Segurança
 

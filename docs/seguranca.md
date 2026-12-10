@@ -6,11 +6,33 @@ Por isso, as duas formas reais de alguém mexer nele são:
 1. **Alterar o repositório** (e, com isso, o que é publicado).
 2. **Injetar código na página** de quem visita.
 
+## Senha de acesso
+
+O site publicado abre numa página que pede senha. Não é só uma tela na frente do conteúdo:
+na publicação, o `index.html` inteiro é **criptografado** (AES-256-GCM, com chave derivada da senha
+por PBKDF2-SHA256 com 600 mil iterações). O que fica no ar é só a página de senha e o conteúdo cifrado.
+Sem a senha, não há como ler o site publicado, nem olhando o código-fonte da página.
+
+- A senha fica só no secret `SITE_PASSWORD` do repositório; não está escrita em nenhum arquivo.
+- Depois de digitada, a senha vale até fechar a aba (fica na `sessionStorage`, não no navegador para sempre).
+- Para trocar a senha: Settings → Secrets and variables → Actions → `SITE_PASSWORD` → Update,
+  e depois Actions → "Publica no GitHub Pages" → Run workflow.
+
+**Limites:**
+
+- **Enquanto o repositório for público, o `index.html` sem criptografia pode ser lido no GitHub.**
+  A senha protege o endereço do site, não o repositório. Para fechar isso, o repositório precisa ser
+  privado, e o GitHub Pages em repositório privado exige um plano pago (GitHub Pro, Team ou Enterprise).
+- Quem souber a senha pode repassá-la ou salvar a página aberta. Trocar a senha corta o acesso de quem
+  tinha a antiga.
+- A força da proteção depende da senha: senhas longas e difíceis de adivinhar são muito mais seguras.
+
 ## Proteções no código
 
 | Medida | O que impede |
 |---|---|
 | Content Security Policy (meta tag no `index.html`) | Só o script do próprio site roda; qualquer script injetado é bloqueado pelo navegador. A página também não carrega nada de outros endereços, não envia formulários e não aceita `<base>` nem plugins. |
+| Página de senha com conteúdo criptografado (`gate/`, `scripts/build.mjs`) | Quem não tem a senha não consegue ler o site publicado. |
 | Fontes servidas pelo próprio site (`fonts/`) | O site não depende do Google Fonts: nenhum serviço de fora pode alterar o que é carregado, e o endereço de quem visita não é enviado a terceiros. |
 | `referrer` = `no-referrer` | Ao sair do site por um link, o endereço da página não é repassado. |
 | Rotas conferidas com `hasOwnProperty` | Endereços como `#__proto__` não acionam código interno por engano. |
