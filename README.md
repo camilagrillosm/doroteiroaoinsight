@@ -4,12 +4,18 @@
 
 ## Sobre
 
-_Descrição do projeto: o que ele faz, para quem e qual problema resolve._
+Site acadêmico interativo sobre o futuro do profissional de pesquisa e consumer insights na era da inteligência artificial. O visitante percorre mapas mentais de competências e um painel que avalia, tópico a tópico, se a IA gera insights com a qualidade de um profissional.
+
+Projeto semestral da disciplina IA e Aplicações em Ciências Sociais (4º semestre), feito por Camila Grillo e Laura Braghetti.
+
+**Site no ar:** https://camilagrillosm.github.io/doroteiroaoinsight/
 
 ## Estrutura
 
 ```
 .
+├── index.html     # O site inteiro (HTML, CSS e JavaScript num arquivo só)
+├── .nojekyll      # Faz o GitHub Pages servir os arquivos sem processá-los
 ├── docs/          # Documentação e decisões do projeto
 ├── .env.example   # Modelo das variáveis de ambiente
 └── README.md
@@ -26,7 +32,15 @@ _Descrição do projeto: o que ele faz, para quem e qual problema resolve._
    ```bash
    cp .env.example .env
    ```
-3. _Instalação e execução: a definir quando a stack for escolhida._
+3. Para ver o site localmente, abra o `index.html` no navegador, ou sirva a pasta:
+   ```bash
+   python3 -m http.server 8000
+   ```
+   e acesse http://localhost:8000.
+
+## Publicação
+
+O site é publicado pelo GitHub Pages a partir da branch `main`, na raiz do repositório. Cada merge na `main` atualiza o site em alguns minutos.
 
 ## Fluxo de trabalho
 

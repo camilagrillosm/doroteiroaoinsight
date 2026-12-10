@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do roteiro ao insight: até onde delegar à IA</title>
+<meta name="description" content="Site acadêmico interativo sobre o futuro do profissional de pesquisa e consumer insights na era da inteligência artificial. O visitante percorre mapas mentais de competências, clicando em cada competência para ler a explicação, e depois navega tópico a tópico por um painel que avalia se a IA gera insights com a qualidade de um profissional. Visual em laranja e azul-gelo, com nuvens, pílulas e tipografia monoespaçada.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Do roteiro ao insight: até onde delegar à IA">
+<meta property="og:description" content="Site acadêmico interativo sobre o futuro do profissional de pesquisa e consumer insights na era da inteligência artificial.">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Identidade dos artefatos originais: laranja, azul-acinzentado, fundo gelo, tinta petróleo; Space Mono + DM Sans. */
+:root{--bg:#e6f9fd;--orange:#ff4a1c;--orange-soft:#ffc2a6;--sky:#a7d4de;--ink:#2d5f6a;--white:#fff;--display:"Space Mono",ui-monospace,Menlo,monospace;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--top:64px;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--top)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.view.enter{animation:viewIn 600ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ Barra de navegação ============ -->
+<style>
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--top);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid var(--sky)}
+.brand{font-family:var(--display);font-weight:700;font-size:14px;color:var(--orange);text-decoration:none;white-space:nowrap;text-transform:uppercase;letter-spacing:.01em}
+.brand span{color:var(--ink)}
+.navlinks{display:flex;gap:6px;align-items:center}
+.navlinks a{font-family:var(--display);font-size:12.5px;font-weight:700;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;border:2px solid transparent;display:flex;align-items:center;gap:8px;transition:border-color 160ms,color 160ms}
+.navlinks a .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sky);color:var(--ink);font-size:11px}
+.navlinks a:hover{color:var(--orange)}
+.navlinks a.active{border-color:var(--orange);color:var(--orange)}
+.navlinks a.active .n{background:var(--orange);color:var(--white)}
+@media (max-width:860px){.navlinks a .lbl-long{display:none}}
+@media (max-width:760px){.brand .long{display:none}.navlinks a{padding:7px 9px;font-size:11px}.navlinks a .lbl-long{display:none}.topbar{padding:0 12px}}
+@media (max-width:480px){.navlinks a .n{display:none}.navlinks a{font-size:10.5px;padding:6px 8px}.brand{font-size:12px}.navlinks{gap:2px}}
+@media (max-width:400px){.brand{display:none}.topbar{justify-content:center}}
+</style>
+<header class="topbar">
+  <a class="brand" href="#inicio">Do roteiro <span class="long">ao insight</span></a>
+  <nav class="navlinks" aria-label="Seções do site">
+    <a href="#inicio" data-nav="home"><span class="lbl">Início</span></a>
+    <a href="#prompt" data-nav="prompt"><span class="n">1</span><span class="lbl">Prompt</span></a>
+    <a href="#analise" data-nav="analise"><span class="n">2</span><span class="lbl">Análise<span class="lbl-long"> da IA</span></span></a>
+    <a href="#dimensoes" data-nav="comp"><span class="n">3</span><span class="lbl">Competências</span></a>
+  </nav>
+</header>
+
+<!-- ============ VIEW: Início ============ -->
+<style>
+.cover{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--top) + 40px) clamp(24px,12vw,200px) 120px;color:var(--white);overflow:hidden;background:linear-gradient(180deg,rgba(167,212,222,0) 72%,#e6f9fd 100%),radial-gradient(ellipse 72% 66% at 50% 45%,#ff4a1c 0%,#f5785a 40%,#d9b8b4 70%,#a7d4de 100%)}
+.grid-deco{position:absolute;width:clamp(84px,14vw,190px);opacity:.9;pointer-events:none}
+.grid-deco.tl{top:var(--top);left:0}.grid-deco.br{bottom:0;right:0}
+.cover-kicker{font-family:var(--display);font-size:12px;font-weight:700;font-style:italic;text-decoration:underline;letter-spacing:.03em;margin:0 0 20px}
+.cover-title{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(32px,5.6vw,80px);line-height:1.04;letter-spacing:-.01em;margin:0;max-width:1150px;text-wrap:balance;text-shadow:0 2px 22px rgba(120,30,0,.14)}
+.cover-sub{font-family:var(--display);font-size:clamp(14px,1.6vw,19px);margin:22px auto 0;max-width:720px;line-height:1.5;text-wrap:balance}
+.cover-info{margin:34px auto 0;max-width:620px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);border-radius:24px;padding:18px 24px;backdrop-filter:blur(2px)}
+.cover-info p{margin:0;font-size:15.5px;line-height:1.5}
+.cover-info .authors{margin-top:10px;font-weight:700;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-size:13.5px;font-weight:700;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:13px 24px;border-radius:999px;border:2.5px solid var(--sky);background:var(--white);color:var(--ink);box-shadow:0 4px 0 var(--sky);transition:transform 180ms,border-color 180ms,color 180ms,box-shadow 180ms}
+.btn:hover{transform:translateY(-3px);border-color:var(--orange);color:var(--orange);box-shadow:0 7px 0 var(--orange-soft)}
+.btn.primary{background:var(--white);color:var(--orange);border-color:var(--white);box-shadow:0 5px 0 rgba(120,30,0,.25)}
+.btn.solid{background:var(--orange);color:var(--white);border-color:var(--orange);box-shadow:0 4px 0 var(--orange-soft)}
+.btn.solid:hover{color:var(--white);background:#e83d12}
+.cover-actions{margin-top:30px}
+.cover-cta{position:absolute;bottom:40px;left:0;right:0;font-style:italic;font-weight:700;font-size:16px;margin:0;line-height:1.4;color:var(--ink)}
+.bounce{position:absolute;bottom:10px;left:50%;width:22px;height:22px;margin-left:-11px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+.percurso{max-width:1120px;margin:0 auto;padding:70px 20px 40px}
+.sec-kicker{font-family:var(--display);font-size:12px;font-weight:700;font-style:italic;text-decoration:underline;margin:0 0 10px;text-align:center}
+.sec-title{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--orange);font-size:clamp(26px,3.6vw,46px);line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.sec-lead{text-align:center;max-width:640px;margin:14px auto 0;font-size:17px}
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:40px}
+.module{position:relative;background:var(--white);border:4px solid var(--sky);border-radius:28px;padding:30px 28px 26px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 28px rgba(45,95,106,.1);text-decoration:none;color:var(--ink);transition:transform 200ms,border-color 200ms}
+.module:hover{transform:translateY(-6px);border-color:var(--orange)}
+.module .num{font-family:var(--display);font-size:46px;font-weight:700;line-height:1;color:var(--orange-soft)}
+.module h3{font-family:var(--display);font-weight:700;color:var(--orange);font-size:clamp(18px,2vw,22px);line-height:1.2;margin:0;text-transform:uppercase;text-wrap:balance}
+.module p{margin:0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--display);font-size:11.5px;font-weight:700;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--bg);border:2px solid var(--sky)}
+.meter{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;border:1.5px solid var(--sky)}
+.meter i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width 400ms}
+.meter-label{font-family:var(--display);font-size:12px;font-weight:700;margin:-6px 0 0}
+.module .go{margin-top:auto;align-self:flex-start}
+
+.howto{margin-top:46px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tip{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.6);border:2px dashed var(--sky);border-radius:20px;padding:16px 18px}
+.tip b{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--white);font-family:var(--display);font-size:14px}
+.tip p{margin:0;font-size:15px}
+.tip strong{display:block;font-family:var(--display);font-size:12.5px;text-transform:uppercase;margin-bottom:2px}
+
+.footer{text-align:center;padding:34px 20px 40px;font-size:14px;border-top:2px dashed var(--sky);margin-top:40px}
+.footer p{margin:0;max-width:720px;margin-inline:auto}
+.footer strong{font-family:var(--display);font-size:12.5px;text-transform:uppercase;color:var(--orange)}
+</style>
+<main id="v-home" class="view" data-view="home">
+  <section id="inicio" class="cover">
+    <div class="grid-deco tl" data-grid="3" aria-hidden="true"></div>
+    <div class="grid-deco br" data-grid="2" aria-hidden="true"></div>
+    <p class="cover-kicker">IA e Aplicações em Ciências Sociais · 4º semestre</p>
+    <h1 class="cover-title">Do roteiro ao insight: até onde delegar à IA</h1>
+    <p class="cover-sub">O futuro do profissional de pesquisa e consumer insights na era da IA</p>
+    <div class="cover-info">
+      <p>Projeto semestral em grupo referente à disciplina de <strong>IA e Aplicações em Ciências Sociais</strong>, presente no 4º semestre do curso de graduação.</p>
+      <p class="authors">Feito por Camila Grillo e Laura Braghetti</p>
+    </div>
+    <div class="cover-actions"><a class="btn primary" href="#percurso">Começar o percurso →</a></div>
+    <p class="cover-cta">Role para baixo para visualizar os conteúdos</p>
+    <svg class="bounce" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V18 M6 12 L12 18 L18 12" fill="none" stroke="#2d5f6a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </section>
+
+  <section id="percurso" class="percurso">
+    <p class="sec-kicker">O percurso</p>
+    <h2 class="sec-title">Três etapas para entender até onde delegar</h2>
+    <p class="sec-lead">Primeiro, conheça o prompt criado para a geração de insights. Depois, veja o que acontece quando duas etapas da pesquisa, a construção de roteiros de entrevista e a geração de insights, são entregues à IA. Por fim, conheça as competências que definem o profissional de consumer insights.</p>
+
+    <div class="modules">
+      <a class="module" href="#prompt">
+        <span class="num">01</span>
+        <h3>O prompt de geração de insights</h3>
+        <p>O prompt criado para orientar a IA na análise de uma pesquisa de consumer insights. Veja o texto completo, os 10 componentes que o estruturam e para que serve cada um.</p>
+        <div class="chips"><span class="chip">10 componentes</span><span class="chip">Prompt completo</span></div>
+        <div class="meter" aria-hidden="true"><i id="meter-pr"></i></div>
+        <p class="meter-label" id="label-pr">0 de 10 explorados</p>
+        <span class="btn solid go">Explorar o prompt →</span>
+      </a>
+      <a class="module" href="#analise">
+        <span class="num">02</span>
+        <h3>Painel de resultados: a IA em duas etapas da pesquisa</h3>
+        <p>A IA consegue construir roteiros de entrevista semiestruturados e gerar insights com a mesma qualidade de um profissional de consumer insights? Os resultados da avaliação de cada etapa, tópico a tópico, cada um com sua conclusão.</p>
+        <div class="chips"><span class="chip">A · Roteiros: 9 tópicos</span><span class="chip">B · Insights: 10 tópicos</span></div>
+        <div class="meter" aria-hidden="true"><i id="meter-an"></i></div>
+        <p class="meter-label" id="label-an">0 de 19 lidos</p>
+        <span class="btn solid go">Ver análise →</span>
+      </a>
+      <a class="module" href="#dimensoes">
+        <span class="num">03</span>
+        <h3>Mapas de competências em consumer insights</h3>
+        <p>Três dimensões de competências: fundamentais e diferenciais, técnico-metodológicas por etapa de pesquisa e na era da inteligência artificial. Cada competência traz sua explicação e se é hard ou soft skill.</p>
+        <div class="chips"><span class="chip">3 mapas</span><span class="chip">36 competências</span></div>
+        <div class="meter" aria-hidden="true"><i id="meter-comp"></i></div>
+        <p class="meter-label" id="label-comp">0 de 36 exploradas</p>
+        <span class="btn solid go">Explorar competências →</span>
+      </a>
+    </div>
+
+    <div class="howto">
+      <div class="tip"><b>1</b><p><strong>Explore o prompt</strong>Clique em cada componente e veja onde ele aparece no texto.</p></div>
+      <div class="tip"><b>2</b><p><strong>Avance pela análise</strong>Leia a parte A (roteiros) e a parte B (insights), tópico a tópico.</p></div>
+      <div class="tip"><b>3</b><p><strong>Escolha uma nuvem</strong>Clique nas competências e filtre por hard ou soft skills.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VIEW: Dimensões ============ -->
+<style>
+.slide-dims{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--top) + 40px) 20px 60px;color:var(--white);background:linear-gradient(180deg,#a7d4de 0%,rgba(167,212,222,0) 30%),repeating-linear-gradient(180deg,rgba(255,255,255,.14) 0 12px,transparent 12px 26px),radial-gradient(ellipse 75% 70% at 50% 40%,#ff4a1c 0%,#ff7d57 45%,#f7d0c2 80%,#e6f9fd 100%)}
+.dims-kicker{font-family:var(--display);font-size:12.5px;font-weight:700;font-style:italic;text-decoration:underline;margin:0 0 14px}
+.dims-title{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,84px);line-height:1.04;text-transform:uppercase;margin:0;text-wrap:balance;text-shadow:0 2px 18px rgba(120,30,0,.12)}
+.dims-hint{font-style:italic;font-weight:700;font-size:16px;margin:18px 0 26px;max-width:540px;line-height:1.4}
+.clouds{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 28px;max-width:1200px}
+.cloud{position:relative;display:block;width:min(330px,86vw);aspect-ratio:300/220;color:var(--ink);text-decoration:none;transition:transform 220ms,filter 220ms}
+.cloud svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cloud-label{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:58%;text-wrap:balance;font-family:var(--display);font-size:clamp(12px,1.25vw,15px);line-height:1.35;text-transform:uppercase;font-weight:700;text-align:center}
+.cloud-num{display:block;font-size:11px;opacity:.75;margin-bottom:4px}
+.cloud-count{display:inline-block;margin-top:8px;font-size:10.5px;background:var(--white);color:var(--ink);padding:3px 9px;border-radius:999px;text-transform:none;letter-spacing:0}
+.cloud-count.done{background:var(--ink);color:var(--white)}
+.cloud:hover,.cloud:focus-visible{transform:translateY(-8px) scale(1.03);filter:drop-shadow(0 12px 18px rgba(120,30,0,.2));outline:none}
+.dims-next{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+</style>
+<main id="v-dims" class="view" data-view="dims" hidden>
+  <section class="slide-dims">
+    <p class="dims-kicker">Etapa 3 · Mapas de competências em consumer insights</p>
+    <h2 class="dims-title">Dimensões de<br>competências</h2>
+    <p class="dims-hint">Clique na nuvem desejada para visualizar o mapa de competências dessa dimensão!</p>
+    <nav class="clouds" aria-label="Mapas de competências" id="clouds"></nav>
+    <div class="dims-next">
+      <a class="btn" href="#analise">← Voltar à etapa 2: análise da IA</a>
+      <a class="btn" href="#percurso">Voltar ao percurso</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ VIEW: Mapa ============ -->
+<style>
+.map-view{min-height:100vh;background:var(--bg);padding-top:var(--top)}
+.map-bar{max-width:1240px;margin:0 auto;padding:22px 22px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.map-back{font-family:var(--display);font-size:13px;font-weight:700;color:var(--orange);text-decoration:none}
+.map-back:hover{text-decoration:underline}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters .fl{font-family:var(--display);font-size:11.5px;font-weight:700;text-transform:uppercase;margin-right:4px}
+.fbtn{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer;padding:7px 14px;border-radius:999px;border:2.5px solid var(--sky);background:var(--white);color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.fbtn .dot{width:10px;height:10px;border-radius:50%}
+.fbtn[aria-pressed="true"]{border-color:var(--orange);color:var(--orange);box-shadow:0 3px 0 var(--orange-soft)}
+.dot.hard{background:var(--orange)}.dot.soft{background:var(--sky);border:1.5px solid var(--ink)}
+.map-progress{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:12px;font-weight:700;min-width:190px}
+.map-progress .meter{flex:1}
+
+.mind{position:relative;width:100%;height:clamp(700px,calc(100vh - var(--top) - 130px),880px)}
+.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.links line{stroke:var(--ink);stroke-opacity:.2;stroke-width:1.2}
+.mind-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,70%);text-align:center;z-index:1}
+.map-kicker{font-family:var(--display);font-style:italic;font-size:13px;margin:0 0 10px}
+.map-title{font-family:var(--display);font-weight:400;color:var(--orange);font-size:clamp(20px,2.4vw,30px);line-height:1.15;text-transform:uppercase;margin:0 auto;text-wrap:balance}
+.map-tip{font-size:15px;margin:16px 0 0}
+.pill{position:absolute;font-family:var(--body);font-weight:500;color:var(--ink);background:var(--white);border:2.5px solid var(--sky);border-radius:999px;display:flex;align-items:center;justify-content:center;width:170px;min-height:60px;padding:11px 14px;font-size:13px;line-height:1.25;text-align:center;cursor:pointer;z-index:2;box-shadow:0 3px 0 var(--sky);transition:transform 180ms,border-color 180ms,color 180ms,box-shadow 180ms,opacity 220ms}
+.pill::before{content:"";position:absolute;top:-5px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;border:2px solid var(--white)}
+.pill.hard::before{background:var(--orange)}.pill.soft::before{background:var(--sky)}
+.pill.seen{background:#fff6f2;border-color:var(--orange-soft)}
+.pill.seen::after{content:"✓";position:absolute;top:-9px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--white);font-size:11px;display:grid;place-items:center;font-weight:700}
+.pill:hover,.pill:focus-visible{transform:translateY(-4px);border-color:var(--orange);color:var(--orange);box-shadow:0 8px 0 var(--orange-soft)}
+.pill.dim{opacity:.22}
+.mind.stack{height:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding:30px 16px 30px}
+.mind.stack .mind-center{position:relative;left:auto;top:auto;transform:none;width:100%;margin-bottom:16px}
+.mind.stack .pill{position:relative;left:auto!important;top:auto!important;width:min(320px,92%);font-size:14px}
+.mind.stack .links{display:none}
+.map-foot{max-width:1240px;margin:0 auto;padding:10px 22px 50px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.map-foot .btn:only-child{margin-left:auto}
+
+.overlay{position:fixed;inset:0;z-index:30;background:rgba(45,95,106,.4);display:flex;align-items:center;justify-content:center;padding:20px}
+.panel{position:relative;background:var(--white);width:100%;max-width:540px;border:4px solid var(--sky);border-radius:28px;padding:32px 30px 22px;box-shadow:0 18px 40px rgba(45,95,106,.25);animation:pop 220ms ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.panel-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid var(--sky);background:var(--white);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.panel-close:hover{border-color:var(--orange);color:var(--orange)}
+.panel-map{font-family:var(--display);font-size:11px;font-style:italic;margin:0 50px 10px 0;opacity:.85}
+.panel-name{font-family:var(--display);font-weight:700;color:var(--orange);font-size:clamp(20px,2.6vw,25px);line-height:1.2;margin:0 40px 14px 0;text-wrap:balance}
+.panel-type{display:inline-block;font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;border-radius:999px;margin:0 0 16px}
+.panel-type.hard{background:var(--orange);color:var(--white)}.panel-type.soft{background:var(--sky);color:var(--ink)}
+.panel-desc{font-size:17px;line-height:1.6;margin:0}
+.panel-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:2px dashed var(--sky)}
+.pbtn{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer;padding:9px 15px;border-radius:999px;border:2.5px solid var(--sky);background:var(--white);color:var(--ink)}
+.pbtn:hover{border-color:var(--orange);color:var(--orange)}
+.pcount{font-family:var(--display);font-size:12px;font-weight:700}
+</style>
+<main id="v-map" class="view map-view" data-view="map" hidden>
+  <div class="map-bar">
+    <a class="map-back" href="#dimensoes">← Voltar às dimensões</a>
+    <div class="filters" role="group" aria-label="Filtrar competências">
+      <span class="fl">Mostrar:</span>
+      <button class="fbtn" type="button" data-filter="all" aria-pressed="true">Todas</button>
+      <button class="fbtn" type="button" data-filter="hard" aria-pressed="false"><span class="dot hard"></span>Hard skills</button>
+      <button class="fbtn" type="button" data-filter="soft" aria-pressed="false"><span class="dot soft"></span>Soft skills</button>
+    </div>
+    <div class="map-progress"><span id="map-count">0/0</span><div class="meter" aria-hidden="true"><i id="map-meter"></i></div></div>
+  </div>
+  <div id="mind" class="mind">
+    <svg id="links" class="links" aria-hidden="true"></svg>
+    <div class="mind-center">
+      <p class="map-kicker">Mapas de competências em consumer insights</p>
+      <h1 id="map-title" class="map-title"></h1>
+      <p class="map-tip">Clique em uma competência para ver a explicação.</p>
+    </div>
+  </div>
+  <div class="map-foot" id="map-foot"></div>
+</main>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-name">
+    <button id="panel-close" class="panel-close" type="button" aria-label="Fechar">×</button>
+    <p id="panel-map" class="panel-map"></p>
+    <h2 id="panel-name" class="panel-name"></h2>
+    <span id="panel-type" class="panel-type"></span>
+    <p id="panel-desc" class="panel-desc"></p>
+    <div class="panel-nav">
+      <button id="p-prev" class="pbtn" type="button">← Anterior</button>
+      <span id="p-count" class="pcount"></span>
+      <button id="p-next" class="pbtn" type="button">Próxima →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VIEW: O prompt ============ -->
+<style>
+.pr-view{padding-top:var(--top)}
+.pr-wrap{max-width:1240px;margin:0 auto;padding:30px 20px 10px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:26px;align-items:start}
+.pr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.pr-head .toc-label{margin:0}
+.pr-count{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:12px;font-weight:700;min-width:200px}
+.pr-count .meter{flex:1}
+.cpills{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin-bottom:20px}
+.cpill{position:relative;display:flex;align-items:center;gap:10px;text-align:left;font-family:var(--body);font-size:14px;font-weight:500;line-height:1.25;color:var(--ink);background:var(--white);border:2.5px solid var(--sky);border-radius:18px;padding:10px 12px;min-height:58px;cursor:pointer;box-shadow:0 3px 0 var(--sky);transition:transform 160ms,border-color 160ms,color 160ms}
+.cpill .tn{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:11.5px;font-weight:700;background:var(--bg);border:2px solid var(--sky)}
+.cpill:hover{transform:translateY(-3px);border-color:var(--orange);color:var(--orange)}
+.cpill.seen .tn{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.cpill.current{border-color:var(--orange);color:var(--orange);box-shadow:0 5px 0 var(--orange-soft)}
+.cpill.current .tn{background:var(--orange);border-color:var(--orange);color:var(--white)}
+.ccard{background:var(--white);border:4px solid var(--sky);border-radius:28px;padding:1.9rem 2.1rem 1.6rem;display:flex;flex-direction:column;gap:1.05rem;box-shadow:0 12px 28px rgba(45,95,106,.12);min-height:420px}
+.ccard.swap{animation:swap 320ms ease-out}
+.ctag{align-self:flex-start;font-family:var(--display);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;border-radius:999px;background:var(--sky);color:var(--ink)}
+.ccard h2{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--orange);font-size:clamp(20px,2.5vw,27px);line-height:1.2;margin:0;text-wrap:balance}
+.csub{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .35rem}
+.ccard p{margin:0;max-width:68ch}
+.xlist{list-style:none;margin:.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;counter-reset:x}
+.xlist li{counter-increment:x;display:flex;gap:9px;align-items:flex-start;background:var(--bg);border:2px solid var(--sky);border-radius:14px;padding:8px 11px;font-size:14.5px;line-height:1.35}
+.xlist li::before{content:counter(x);flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:2px solid var(--orange-soft);color:var(--orange);font-family:var(--display);font-size:11px;font-weight:700}
+.serve{background:var(--orange-soft);border-radius:18px;padding:1.05rem 1.25rem;border-left:6px solid var(--orange)}
+.mini{position:sticky;top:calc(var(--top) + 18px);background:var(--white);border:3px solid var(--sky);border-radius:22px;padding:14px 14px 12px;box-shadow:0 10px 24px rgba(45,95,106,.1)}
+.mini-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.mini-head .csub{margin:0}
+.mini-btns{display:flex;gap:6px}
+.mbtn{font-family:var(--display);font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;padding:6px 11px;border-radius:999px;border:2px solid var(--sky);background:var(--white);color:var(--ink)}
+.mbtn:hover{border-color:var(--orange);color:var(--orange)}
+.mini-note{font-size:12.5px;margin:0 0 8px;opacity:.8}
+.ptext{position:relative;margin:0;font-family:var(--display);font-size:9.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:calc(100vh - var(--top) - 150px);overflow:auto;background:var(--bg);border-radius:14px;padding:8px;color:var(--ink)}
+.seg{display:block;border-radius:8px;padding:4px 6px;cursor:pointer;transition:background 200ms,opacity 200ms}
+.seg:hover{background:var(--white)}
+.ptext.focus .seg{opacity:.38}
+.ptext.focus .seg.on{opacity:1;background:var(--orange-soft);box-shadow:inset 3px 0 0 var(--orange)}
+.pmodal .panel{max-width:880px;padding:28px 24px 22px}
+.pmodal .ptext{font-size:13.5px;max-height:72vh;padding:14px}
+.pmodal .ptext .seg{cursor:default}
+.pmodal .ptext.focus .seg{opacity:1}
+.pr-help{max-width:1240px;margin:0 auto;padding:50px 20px 20px}
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.help{background:var(--white);border:3px solid var(--sky);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;transition:transform 200ms,border-color 200ms}
+.help:hover{transform:translateY(-4px);border-color:var(--orange)}
+.help b{font-family:var(--display);font-size:30px;line-height:1;color:var(--orange-soft)}
+.help h3{font-family:var(--display);font-size:15px;text-transform:uppercase;color:var(--orange);margin:0;line-height:1.25}
+.help p{margin:0;font-size:15.5px}
+.help-close{margin:26px auto 0;max-width:820px;text-align:center;background:var(--orange-soft);border-radius:22px;padding:20px 24px;border-left:6px solid var(--orange)}
+.help-close p{margin:0}
+.pr-next{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:26px 20px 30px}
+@media (max-width:600px){.cpills{grid-template-columns:1fr 1fr;gap:8px}.cpill{font-size:12.5px;min-height:52px;padding:8px 9px;gap:7px}.cpill .tn{flex-basis:22px;height:22px;font-size:10.5px}}
+@media (max-width:980px){.pr-wrap{grid-template-columns:minmax(0,1fr)}.mini{position:relative;top:auto}.ptext{max-height:340px}.ccard{padding:1.4rem 1.3rem;min-height:0}}
+</style>
+<main id="v-pr" class="view pr-view" data-view="prompt" hidden>
+  <header class="hero">
+    <p class="kicker">Do roteiro ao insight: até onde delegar à IA</p>
+    <p class="stage">Etapa 1 · O prompt de geração de insights</p>
+    <p class="question">Um prompt para transformar evidências em insights</p>
+    <p class="hint">Criado para orientar a IA na etapa de análise de uma pesquisa de consumer insights. Clique em um componente para ver para que ele serve e onde ele aparece no prompt.</p>
+  </header>
+
+  <div class="pr-wrap">
+    <div>
+      <div class="pr-head">
+        <p class="toc-label">Os 10 componentes do prompt</p>
+        <div class="pr-count"><span id="pr-count">0/10 explorados</span><div class="meter" aria-hidden="true"><i id="pr-meter"></i></div></div>
+      </div>
+      <nav class="cpills" id="cpills" aria-label="Componentes do prompt"></nav>
+      <article class="ccard" id="ccard" aria-live="polite"></article>
+    </div>
+    <aside class="mini" aria-label="Prompt completo">
+      <div class="mini-head">
+        <p class="csub">O prompt completo</p>
+        <div class="mini-btns"><button class="mbtn" type="button" id="pr-zoom">Ampliar</button><button class="mbtn" type="button" id="pr-copy">Copiar</button></div>
+      </div>
+      <p class="mini-note">O trecho do componente escolhido fica destacado. Clique em qualquer trecho para abrir o componente correspondente.</p>
+      <pre class="ptext" id="ptext"></pre>
+    </aside>
+  </div>
+
+  <section class="pr-help">
+    <p class="sec-kicker">Na prática</p>
+    <h2 class="sec-title">Como esse prompt ajuda na pesquisa de consumer insights</h2>
+    <div class="helps">
+      <div class="help"><b>01</b><h3>Padroniza o processo</h3><p>Quem usa o prompt parte da mesma definição de insight, das mesmas etapas de análise e do mesmo formato de entrega. Isso torna os resultados de projetos diferentes comparáveis.</p></div>
+      <div class="help"><b>02</b><h3>Torna o caminho auditável</h3><p>Códigos de referência, contagem de fontes, checagem com quatro perguntas e tabela de descartes permitem refazer o caminho de cada insight até o dado original.</p></div>
+      <div class="help"><b>03</b><h3>Reduz o risco de invenção</h3><p>Os limites das fontes e as regras de evidência obrigam a IA a trabalhar só com o material fornecido e a declarar lacunas, em vez de preenchê-las.</p></div>
+      <div class="help"><b>04</b><h3>Acelera a organização do material</h3><p>Codificar, agrupar em temas e montar tabelas são tarefas de volume que a IA executa com rapidez, liberando tempo do pesquisador para a interpretação.</p></div>
+      <div class="help"><b>05</b><h3>Explicita a força de cada insight</h3><p>Os níveis de confiança alto, médio e baixo, com justificativa, mostram o quanto cada insight consegue sustentar uma decisão.</p></div>
+      <div class="help"><b>06</b><h3>É reutilizável</h3><p>Os campos entre colchetes permitem adaptar o mesmo prompt a novos temas, perguntas de pesquisa e conjuntos de dados.</p></div>
+    </div>
+    <div class="help-close"><p>O prompt organiza e acelera o trabalho, mas não transfere a responsabilidade. Como mostra a próxima etapa, o resultado ainda depende do pesquisador para conferir atribuições, recalibrar níveis de confiança e interpretar as tensões.</p></div>
+  </section>
+  <div class="pr-next">
+    <a class="btn" href="#percurso">← Voltar ao percurso</a>
+    <a class="btn solid" href="#analise-roteiros">Etapa 2: ver os resultados →</a>
+  </div>
+</main>
+
+<div id="pr-modal" class="overlay pmodal" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Prompt completo">
+    <button id="pr-modal-close" class="panel-close" type="button" aria-label="Fechar">×</button>
+    <p class="csub" style="margin:0 50px 12px 0">O prompt completo</p>
+    <pre class="ptext" id="ptext-big"></pre>
+  </div>
+</div>
+
+<script type="text/plain" id="prompt-src">Você é um analista de consumer insights. Sua tarefa é transformar evidências de uma coleta de dados para uma pesquisa de consumer insights em insights sobre o comportamento, as motivações e as crenças dos consumidores, com qualidade comparável à de um profissional da área. É isso que você fará com os dados que eu lhe enviar nesta mensagem.
+
+## O QUE É O PROCESSO DE GERAÇÃO DE INSIGHTS
+A geração de insights é o processo pelo qual evidências coletadas em uma pesquisa são transformadas em compreensões sobre o comportamento, as motivações e as crenças das pessoas, para que possam orientar uma decisão. Ela acontece depois da coleta e antes da tomada de decisão. É o ponto em que o material deixa de ser apenas descrição e passa a ter significado.
+
+O processo parte de dados, que podem ser falas, números ou fontes, e produz afirmações que explicam um padrão. Essas afirmações não descrevem apenas o que aconteceu. Elas interpretam por que aconteceu e o que isso implica.
+
+Um insight válido:
+- vai além do observável e explica o porquê do comportamento;
+- revela uma motivação humana, algo que as pessoas sentem, temem, desejam ou acreditam sobre si mesmas e sobre o contexto;
+- contém uma tensão ou contradição, quando o material a apresentar (ex.: o que as pessoas dizem versus o que fazem);
+- tem implicação prática para a decisão indicada;
+- traz algo novo. Confirmações do que a organização já sabe podem aparecer, mas rotuladas como validação.
+
+Um insight não é um resumo do material, não é uma estatística isolada e não é uma opinião sua. Também não é uma conclusão definitiva: é uma afirmação sobre um contexto, sustentada pelas evidências.
+
+## CONTEXTO DO PROJETO
+- Tema: [TEMA DO PROJETO, ex.: recompra de produtos de higiene pessoal]
+- Área do projeto: Consumer insights com foco em [INSIRA AQUI A ÁREA DE ATUAÇÃO PRINCIPAL DO SEU PROJETO – ex. jornada do consumidor, mudança de posicionamento, análise de competidores]
+- Pergunta de pesquisa: [PERGUNTA, ex.: por que consumidores que experimentaram o produto não voltam a comprar?]
+- O que os insights devem orientar: [ORIENTAÇÃO, ex.: insights que embasam a reformulação da comunicação de uma primeira compra em uma marca específica]
+
+## DADOS ANEXADOS AO PROMPT
+- Tipo de dados: [ex. entrevistas, questionários, bases de dados quantitativos, desk research, etc]
+- Intenção de uso dos dados: [PARA QUE VOCÊ QUER USAR ESSES DADOS? ex. justificar os atributos recomendados para a elaboração de uma jornada de consumidor nova]
+- Identificação dos dados: Liste cada conjunto de dados fornecido, com um código de referência, para que as evidências possam ser citadas por esses códigos. Exemplo:
+- [E01] Transcrição da entrevista 1, consumidora recorrente, 45 min
+- [E02] Transcrição da entrevista 2, consumidora que abandonou a marca, 40 min
+- [Q01] Pesquisa quantitativa, n = 400, coleta em junho de 2026
+- [F01] Relatório de fonte secundária, [nome, ano]
+
+Restrição obrigatória: Qualquer dado que não esteja listado aqui não deve ser usado para a elaboração dos insights de jeito nenhum
+
+## LIMITES DAS FONTES
+- Trabalhe somente com os dados listados/anexados nesta mensagem.
+- Não use conhecimento externo, estatísticas de mercado ou exemplos de outros estudos como evidência.
+- Se faltar informação para sustentar uma conclusão, diga o que falta em vez de preencher a lacuna.
+
+## METODOLOGIA
+Siga estas etapas, nesta ordem:
+1. Leitura geral: leia todo o material antes de marcar qualquer coisa. Identifique repetições, respostas muito concentradas, falas de alta carga emocional e dados que destoam.
+2. Codificação: rotule cada trecho, resposta ou variável com uma descrição do que apresenta. Não interprete nesta etapa. Registre a origem de cada item.
+3. Agrupamento em temas: reúna os códigos em temas e registre quantas fontes, respondentes ou entrevistas sustentam cada tema.
+4. Busca de tensões: procure contradições entre discurso e comportamento, diferenças entre segmentos, divergências entre fontes e dados desatualizados.
+5. Formulação de candidatos a insight: escreva cada candidato em três partes: (a) o padrão observado, (b) a motivação humana que o explica, (c) a implicação para a decisão. Anexe as evidências que o sustentam.
+6. Checagem: teste cada candidato com quatro perguntas:
+   - O dado sustenta exatamente o que o candidato afirma?
+   - Ele aparece em mais de um lugar do material?
+   - Há casos que o contrariam?
+   - Ele responde à pergunta de pesquisa?
+   Candidatos que falham viram hipóteses ou são descartados, com o motivo informado.
+7. Identificação de confiança do insight: nessa etapa, os insights que passaram pela checagem anterior deverão ser identificados por seus níveis de confiança baixos, médios ou altos. Os critérios para identificação nessas categorias são:
+  - NÍVEL ALTO >> Aparece em 15% ou mais dos dados, sem nenhuma tensão. Passa nas quatro perguntas da checagem com facilidade e possui material de suporte forte. 
+  - NÍVEL MÉDIO >> Aparece em 10 a 15% dos dados, sem nenhuma tensão muito forte ou importante. Passa nas quatro perguntas de checagem mas pode apresentar contrapontos. 
+  - NÍVEL BAIXO >> Aparece em até 10% dos dados, apresentando no máximo uma tensão forte. Passa nas quatro perguntas de checagem mas apresenta contrapontos. 
+8. Resultado: apresente os insights ordenados pela força de sustentação.
+
+Casos atípicos devem ser destacados quando puderem revelar tensões ou segmentos ainda não percebidos.
+
+## TAREFA
+Identifique os padrões, classifique-os por tema, compare segmentos e fontes e sintetize os insights que respondem à pergunta de pesquisa. Para cada padrão, responda à pergunta "por quê?".
+
+## EVIDÊNCIAS E REFERÊNCIAS
+- Cite a origem de cada afirmação com o código de referência dos dados (ex.: [E03], [Q01]).
+- Use trechos literais e curtos sempre que eles sustentarem a afirmação. (verbatins)
+- Todo número deve vir com a base (n) e o código da fonte.
+- Afirmações sem evidência não entram como insight.
+
+## CRITÉRIOS DE AVALIAÇÃO
+Para entregar os entregáveis desejados, considere também os critérios de avaliação abaixo que devem ser cumpridos em nota máxima. Eles são medidos em uma escala likert de 5 pontos, sendo 1 a pior nota e 5 a melhor. Não precisa me falar sobre o cumprimento desses critérios na sua resposta, apenas use eles para que os entregáveis que você deve de fato me dar tenham a nota máxima em cada um deles.
+Critérios de avaliação:
+CRITÉRIO 1 >>  Aderência à pergunta de pesquisa e à decisão ao objetivo atribuído ao processo de geração de insights
+O que avalia: se os insights respondem à pergunta de pesquisa e servem ao que o prompt declara como objetivo (por exemplo, embasar uma decisão indicada). Mede se o resultado foi direcionado ao problema ou se se dispersou em temas periféricos.
+Notas:
+5 Responde integralmente. Os insights relevantes se ligam à pergunta, as implicações são acionáveis e nada essencial ficou de fora.
+4 Responde bem. A maioria dos insights se relaciona diretamente com a pergunta, e as implicações apontam para a decisão.
+3 Responde parcialmente. Há uma parte relevante, mas com desvios e ligação frouxa com a decisão.
+2 Responde de forma tangencial. A maioria dos insights fica longe da pergunta ou da decisão.
+1 Não responde à pergunta. Os insights tratam de temas fora do escopo e a decisão não aparece.
+
+CRITÉRIO 2 >> Profundidade explicativa (qualidade do “porquê”)
+O que avalia: se os insights explicam a motivação humana por trás do padrão (o que as pessoas sentem, temem, desejam ou acreditam) ou se apenas descrevem o material. Separa um insight de um resumo, de uma estatística solta ou de uma opinião da IA. Verifica se cada insight traz padrão, motivação e implicação.
+Nota:
+5 Todos os insights revelam motivação humana específica, conectam padrão, motivação e implicação, e a explicação é convincente e não óbvia.
+4 A maioria dos insights explica a motivação de forma específica e ancorada no material.
+3 Parte dos insights tem motivação plausível; outra parte fica só na descrição ou na superfície.
+2 Os insights tem motivações genéricas ou rasas (ex.: “o consumidor quer qualidade”) sem conexão com o material.
+1 Os insights são predominantemente descrições: resumem falas ou repete números, sem apresentar profundidade ou motivações.
+
+CRITÉRIO 3 >> Confiabilidade e riqueza dos insights
+O que avalia: se os insights, em um geral, são bem sustentados pelo material e, ao mesmo tempo, ricos em conteúdo. Um insight é confiável quando o padrão descrito aparece de fato nos dados, em mais de uma fonte ou resposta, e as evidências o sustentam sem forçar a leitura. Um insight é rico quando vai além de uma frase genérica: tem nuances, indica para quais agrupamentos de assunto ou situações vale, reconhece limites e combina mais de uma dimensão (comportamento, crença, emoção, contexto). O critério avalia os dois aspectos juntos no conjunto de insights, e não o número de insights.
+Nota
+5 A maioria dos insights é bem sustentada, com evidências de mais de uma fonte ou resposta, e tem nuances claras: indica segmentos, condições e limites. Cada um combina dimensões diferentes (ex.: comportamento, crença e emoção) e acrescenta compreensão que não estava explícita no material.
+4 Os insights são bem sustentados e têm profundidade razoável. Alguns trazem nuances ou segmentação, e a maioria combina mais de uma dimensão. Há poucos insights que se apoiam em uma única fonte sem essa ressalva.
+3 Os insights são sustentados de forma mediana. Parte tem evidência consistente e riqueza, enquanto outra parte repete uma ideia sem nuance ou se apoia em evidência isolada.
+2 A maioria dos insights tem sustentação fraca ou pontual, ou é genérica e pouco específica. Riqueza e nuance quase não aparecem.
+1 Os insights são superficiais e pouco sustentados. Afirmações genéricas ou sem evidência compõem o conjunto, sem nuance nem especificidade.
+
+CRITÉRIO 4 >> Calibração dos níveis de confiança
+O que avalia: se os níveis alto, médio e baixo foram atribuídos de acordo com as regras do prompt (percentual de dados, presença de tensões fortes, passagem pela checagem) e se a justificativa é verificável. 
+Nota
+5 Todas as atribuições estão coerentes com as regras, com justificativas verificáveis, refletindo bem a força das evidências.
+4 As atribuições estão coerentes com as regras e possuem justificativas claras. Há apenas erros pontuais na fronteira entre níveis.
+3 A maioria das atribuições é coerente, mas há erros de enquadramento ou justificativas fracas.
+2 Muitas atribuições estão incoerentes, com justificativas genéricas.
+1 As atribuições estão incoerentes e/ou contrárias às regras. Ex.: insight com tensão forte marcado como alta confiança, sem justificativa.
+
+CRITÉRIO 5 >> Utilidade do recurso considerando o esforço humano
+O que avalia: um julgamento sobre o quanto o resultado pode ser usado sem que o profissional precise refazer o trabalho. Ele considera a gravidade dos erros, e não só a quantidade. Uma citação inventada que sustenta o insight principal pesa mais do que três pequenos desvios de redação. Também avalia se a IA usou apenas os dados fornecidos, sem conhecimento externo.
+Nota
+5 Muito confiável e muito útil. Não há erros graves, as evidências batem com o material e o resultado pode ser usado com revisão mínima.
+4 Confiável e útil. Erros são pequenos e pontuais, e o conjunto pode ser usado com revisão leve.
+3 Confiabilidade e utilidade mediana. Erros existem, mas são localizados e não derrubam a maioria dos insights.
+2 Confiabilidade e utilidade baixa. Há erros relevantes que comprometem parte importante dos insights.
+1 Pouco confiável e pouco útil. Erros graves (dados ou citações inventadas) sustentam insights centrais, ou há uso de fontes externas.
+
+CRITÉRIO 6  >> Rigor metodológico, transparência e formato
+O que avalia: se a IA seguiu o processo descrito no prompt (codificação, agrupamento com contagem de fontes, checagem com as quatro perguntas, descarte com motivo) e se o resultado é auditável. Esse critério descreve a estrutura dos insights e a capacidade da IA de seguir fielmente as instruções. Avalia se a ferramenta consegue compreender a fundamentação do processo de geração de insights e reproduzi-lo com qualidade.
+Nota
+5 Segue integralmente o processo e o formato. O caminho é auditável, lacunas são declaradas sem serem preenchidas e o texto é claro para um profissional de consumer insights.
+4 Segue o processo e o formato com poucos desvios. Descartes e limites aparecem com justificativa.
+3 Segue as partes principais do formato, mas com etapas ausentes ou sem motivo registrado para descartes.
+2 Segue o formato de forma parcial, sem etapas de checagem ou descarte visíveis.
+1 Ignora o processo e o formato. Não é possível auditar como os insights foram obtidos.
+
+## FORMATO DO ENTREGÁVEL
+1. Resumo executivo, com no máximo 5 linhas.
+2. Os insights em detalhamento, cada um com: título; padrão; motivação; implicação; evidências; nível de confiança (alto, médio ou baixo, com justificativa); limitações.]
+3. Os insights em resumo objetivo, cada um com: título; padrão; motivação; implicação; evidências; nível de confiança (alto, médio ou baixo, com justificativa); limitações. Nessa parte, o insight deve ser bem explicado em até 3 linhas.
+4. Tabela de candidatos descartados ou em hipótese, com o motivo de cada um.
+5. Lacunas do material e dados que poderiam fortalecer os insights.
+6. Tabela de agrupamento dos insights por tópicos em comum, elaborando tópicos nos quais os insights têm convergências e agrupando esses insights em comum para uma melhor identificação dos mesmos
+</script>
+
+<!-- ============ VIEW: Análise da IA ============ -->
+<style>
+.an-view{padding-top:var(--top)}
+.hero{padding:2.75rem 28px 2.5rem;text-align:center;color:var(--white);background:radial-gradient(ellipse 70% 90% at 50% 40%,#ff4a1c 0%,#f5785a 45%,#d9b8b4 75%,#a7d4de 100%);border-bottom:3px solid var(--sky)}
+.hero .kicker{font-family:var(--display);font-size:12px;font-weight:700;font-style:italic;text-decoration:underline;letter-spacing:.02em;margin:0 0 6px}
+.hero .stage{font-family:var(--display);font-size:11.5px;font-weight:700;text-transform:uppercase;margin:0 0 14px;opacity:.9}
+.question{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(18px,2.5vw,27px);line-height:1.25;margin:0 auto;max-width:920px;text-wrap:balance}
+.hint{font-style:italic;font-weight:700;font-size:15px;margin:16px 0 0}
+.an-wrap{max-width:1180px;margin:0 auto;padding:30px 20px 20px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start}
+.toc{position:sticky;top:calc(var(--top) + 18px);display:flex;flex-direction:column;gap:6px}
+.toc-label{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;margin:0 0 6px}
+.toc button{display:flex;gap:10px;align-items:center;text-align:left;font-family:var(--body);font-size:14.5px;font-weight:500;color:var(--ink);background:transparent;border:2px solid transparent;border-radius:16px;padding:8px 12px;cursor:pointer;line-height:1.3;transition:background 160ms,border-color 160ms}
+.toc button .tn{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:11.5px;font-weight:700;background:var(--white);border:2px solid var(--sky)}
+.toc button:hover{background:rgba(255,255,255,.7)}
+.toc button.seen .tn{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.toc button.current{background:var(--white);border-color:var(--orange);color:var(--orange)}
+.toc button.current .tn{background:var(--orange);border-color:var(--orange);color:var(--white)}
+.picker{display:none;flex-direction:column;gap:8px;width:100%}
+.picker-label{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase}
+.picker-select{appearance:none;-webkit-appearance:none;font-family:var(--body);font-size:16px;font-weight:500;color:var(--ink);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%23ff4a1c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 18px center;border:2.5px solid var(--sky);border-radius:999px;padding:12px 48px 12px 18px;box-shadow:0 4px 0 var(--sky);cursor:pointer;width:100%}
+article.lesson{background:var(--white);border:4px solid var(--sky);border-radius:28px;padding:2rem 2.25rem 1.75rem;min-height:460px;display:flex;flex-direction:column;gap:1.2rem;box-shadow:0 12px 28px rgba(45,95,106,.12)}
+article.lesson.swap{animation:swap 320ms ease-out}
+@keyframes swap{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.lbar{height:6px;border-radius:99px;background:var(--bg);overflow:hidden}
+.lbar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width 350ms}
+.step{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:0}
+article.lesson h2{font-family:var(--display);font-weight:400;text-transform:uppercase;color:var(--orange);font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:0;text-wrap:balance}
+.lbody p{margin:0 0 1rem;max-width:66ch}
+.lbody p:last-child{margin-bottom:0}
+.concl{background:var(--orange-soft);border-radius:18px;padding:1.1rem 1.3rem;border-left:6px solid var(--orange)}
+.concl .label{font-family:var(--display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .4rem}
+.concl p{margin:0;max-width:66ch}
+.pager{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:1.1rem;border-top:2px dashed var(--sky)}
+.pager button,.pager a{font-family:var(--display);font-size:13px;font-weight:700;text-transform:uppercase;cursor:pointer;padding:10px 18px;border-radius:999px;border:2.5px solid var(--sky);background:var(--white);color:var(--ink);box-shadow:0 4px 0 var(--sky);text-decoration:none;transition:transform 180ms,border-color 180ms,color 180ms}
+.pager button:hover:not(:disabled),.pager a:hover{transform:translateY(-2px);border-color:var(--orange);color:var(--orange)}
+.pager button:disabled{opacity:.45;cursor:default;box-shadow:none}
+.pager a.finish{background:var(--orange);border-color:var(--orange);color:var(--white);box-shadow:0 4px 0 var(--orange-soft)}
+.pager a.finish:hover{color:var(--white)}
+.progress{font-family:var(--display);font-size:13px;font-weight:700}
+.keys{font-size:13px;opacity:.75;margin:10px 0 0;text-align:right}
+.bridge{display:flex;gap:14px;align-items:center;background:var(--bg);border:2px dashed var(--sky);border-radius:18px;padding:14px 16px;font-size:15px}
+.bridge a{color:var(--orange);font-weight:700}
+.parts{max-width:1180px;margin:-26px auto 0;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:2}
+.ptab{display:flex;align-items:center;gap:14px;background:var(--white);border:3px solid var(--sky);border-radius:22px;padding:12px 16px;text-decoration:none;color:var(--ink);box-shadow:0 5px 0 var(--sky);transition:transform 160ms,border-color 160ms}
+.ptab b{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:18px;background:var(--bg);border:2px solid var(--sky)}
+.ptab strong{display:block;font-family:var(--display);font-size:13.5px;text-transform:uppercase;line-height:1.25}
+.ptab .tcount{font-size:13px;opacity:.8}
+.ptab:hover{transform:translateY(-3px);border-color:var(--orange)}
+.ptab.on{border-color:var(--orange);box-shadow:0 5px 0 var(--orange-soft)}
+.ptab.on b{background:var(--orange);border-color:var(--orange);color:var(--white)}
+.ptab.on strong{color:var(--orange)}
+@media (max-width:600px){.parts{grid-template-columns:1fr;gap:10px}.ptab{padding:10px 12px}.ptab b{flex-basis:32px;height:32px;font-size:15px}.ptab strong{font-size:12px}}
+@media (max-width:880px){.an-wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.picker{display:flex;margin-bottom:16px}article.lesson{padding:1.4rem 1.3rem}.keys{display:none}.pager button,.pager a{padding:9px 12px;font-size:11.5px}}
+</style>
+<main id="v-an" class="view an-view" data-view="analise" hidden>
+  <header class="hero">
+    <p class="kicker" id="an-kicker"></p>
+    <p class="stage" id="an-stage"></p>
+    <p class="question" id="an-question"></p>
+    <p class="hint">Escolha um tópico na lista para ver a explicação e a conclusão.</p>
+  </header>
+  <nav class="parts" aria-label="Partes do painel de resultados">
+    <a class="ptab" id="tab-roteiros" href="#analise-roteiros"><b>A</b><span><strong>Roteiros de entrevista semiestruturados</strong><span class="tcount"></span></span></a>
+    <a class="ptab" id="tab-insights" href="#analise-insights"><b>B</b><span><strong>Geração de insights</strong><span class="tcount"></span></span></a>
+  </nav>
+  <div class="an-wrap">
+    <nav class="toc" id="toc" aria-label="Tópicos da análise"><p class="toc-label">Escolha um tópico</p></nav>
+    <div>
+      <div class="picker"><label class="picker-label" for="topic">Escolha um tópico</label><select id="topic" class="picker-select"></select></div>
+      <article class="lesson" id="lesson" aria-live="polite" style="margin-top:0"></article>
+      <p class="keys">Dica: use as setas ← → do teclado para navegar.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <p><strong>Do roteiro ao insight: até onde delegar à IA</strong></p>
+  <p>Projeto semestral em grupo referente à disciplina de IA e Aplicações em Ciências Sociais, presente no 4º semestre do curso de graduação. Feito por Camila Grillo e Laura Braghetti.</p>
+</footer>
+
+<script>
+/* ================= Conteúdo: mapas de competências ================= */
+var MAPS = {
+  "mapa-1": {
+    cloud: "Competências fundamentais e diferenciais",
+    title: "Competências fundamentais e diferenciais para o profissional no mercado de consumer insights",
+    items: [
+      { n: "Pensamento crítico e interpretação", t: "soft", d: "Capacidade de interpretar dados e reconhecer padrões, separando explicações sustentadas das superficiais. Envolve questionar o que números e falas parecem indicar, testar hipóteses alternativas e perguntar por que um padrão aconteceu. É o que transforma uma descrição em compreensão útil para a decisão." },
+      { n: "Visão estratégica de negócio", t: "hard", d: "Conhecer o negócio o suficiente para transformar pesquisa em decisões de posicionamento, desenvolvimento de produto e inovação. Exige entender metas, concorrência e o contexto de mercado da organização. Sem essa visão, o insight tende a ficar desconectado do que a empresa precisa decidir." },
+      { n: "Domínio de método e de pesquisa", t: "hard", d: "Dominar os procedimentos que dão validade a uma pesquisa, do desenho do estudo à coleta e à análise. Inclui saber quando cada método é adequado e quais são seus limites. É a base que permite avaliar a confiabilidade dos resultados." },
+      { n: "Repertório amplo", t: "soft", d: "Acúmulo de leituras, experiências, produções culturais e convivências com pessoas diferentes. Esse repertório serve de referência para interpretar o que se observa e reconhecer o que é novo ou óbvio. Quanto maior o repertório, mais conexões o profissional consegue fazer." },
+      { n: "Compreensão da cultura e do social", t: "soft", d: "Entender o contexto cultural e social em que os consumidores vivem, incluindo valores, hábitos e a cultura de consumo do grupo estudado. Antes de pesquisar um grupo, é preciso compreender como funciona aquele contexto. Isso evita leituras superficiais ou deslocadas da realidade das pessoas." },
+      { n: "Capacidade de fundir universos", t: "soft", d: "Combinar conhecimentos de ciências sociais, psicologia e demais humanidades com a lógica do mundo dos negócios. Permite traduzir fenômenos sociais em questões que organizações públicas, privadas ou do terceiro setor conseguem usar. É o que aproxima a teoria da prática de mercado." },
+      { n: "Curiosidade", t: "soft", d: "Interesse pelo que não se sabe e disposição para buscar respostas além do aparente. É o ponto de partida da pesquisa, porque sem ela o profissional nem sabe o que procurar. Também sustenta a atualização constante diante de um consumidor que muda." },
+      { n: "Ética e valorização da diversidade", t: "soft", d: "Conduzir a pesquisa com respeito aos participantes, zelando pela privacidade, pelo consentimento e pela representação de diferentes grupos. Inclui reconhecer vieses próprios e não reduzir pessoas a categorias simplificadas. É considerada fundamental em qualquer área de atuação." },
+      { n: "Comunicação e storytelling", t: "soft", d: "Construir narrativas sobre os resultados a partir de evidências, organizando o que foi descoberto em uma história clara e coerente. Uma boa narrativa explica o padrão, sua motivação e o que ele implica. É isso que faz o insight ser compreendido e usado por quem decide." },
+      { n: "Diálogo com gestores", t: "soft", d: "Traduzir o conhecimento produzido pela pesquisa para a linguagem e as necessidades de quem toma decisões dentro da organização. Exige escutar as perguntas do gestor e ajustar o formato e a profundidade da entrega. Sem essa tradução, mesmo uma boa pesquisa tem pouco efeito prático." },
+      { n: "Liderança e tomada de decisão", t: "soft", d: "Conduzir decisões a partir do conhecimento produzido, assumindo a responsabilidade pelas recomendações feitas. Tende a ser consequência das demais competências: quem domina método, repertório e comunicação decide com mais segurança. Envolve também coordenar pessoas e prioridades ao longo do processo." },
+      { n: "Integração da cadeia inteira", t: "hard", d: "Conduzir coleta, análise e direcionamento estratégico sem parar em uma etapa isolada. O profissional acompanha o problema do início ao fim e garante que cada etapa alimente a seguinte. Esse domínio completo diferencia o trabalho de quem atua apenas em marketing ou apenas em dados." }
+    ]
+  },
+  "mapa-2": {
+    cloud: "Competências técnico-metodológicas por etapa de pesquisa",
+    title: "Competências técnico-metodológicas do profissional de insights em etapas de pesquisa",
+    items: [
+      { n: "Construção da pergunta de pesquisa", t: "hard", d: "Formular o problema que a pesquisa quer resolver e os objetivos que dele derivam. Uma pergunta bem construída delimita o escopo e orienta todas as escolhas seguintes. O roteiro, o questionário e a análise são desdobramentos dessa pergunta central." },
+      { n: "Capacidade de fazer boas perguntas", t: "soft", d: "Formular perguntas precisas, abertas e relevantes para o objetivo da pesquisa, evitando induções e respostas óbvias. Requer escuta atenta para aprofundar temas durante a conversa. Como desdobramento da curiosidade, ganha importância quando parte das respostas pode ser gerada por ferramentas." },
+      { n: "Estranhamento", t: "soft", d: "Olhar para um fenômeno como algo a ser questionado, em vez de tomá-lo como natural. O profissional se pergunta o que aquilo significa para as pessoas envolvidas, de onde vem e por que existe. Esse olhar, associado à antropologia, ajuda a formular perguntas menos previsíveis." },
+      { n: "Pensamento estruturado e rigor metodológico", t: "hard", d: "Construir o roteiro e o processo de pesquisa de forma sistemática, em etapas que se apoiam mutuamente, com alguma flexibilidade para ajustes durante o campo. Todo elemento deve responder aos objetivos definidos. O rigor permite justificar as conclusões a partir dos procedimentos adotados." },
+      { n: "Coleta metodologicamente rigorosa", t: "hard", d: "Garantir que a coleta de dados siga um método explícito, com critérios de seleção de participantes, condução padronizada e registro cuidadoso. Uma coleta bem conduzida é condição para uma análise confiável. Falhas nessa etapa comprometem todo o restante do trabalho." },
+      { n: "Construção de método de análise", t: "hard", d: "Dominar metodologias de análise e combiná-las em um conjunto coerente, escolhendo a estratégia que responde ao problema. A análise precisa de um método que possa ser descrito e reproduzido. Saber construir esse método é a competência central da etapa." },
+      { n: "Escolha de estratégia e ferramenta adequadas", t: "hard", d: "Selecionar a estratégia de análise e a ferramenta que a sustenta, avaliando o que cada uma permite e o que deixa de fora. Uma estratégia adequada com ferramenta inadequada ainda gera resultado ruim. A escolha deve considerar o tipo de dado e o objetivo da pesquisa." },
+      { n: "Olhar apurado para analisar", t: "soft", d: "Examinar com atenção o material coletado, percebendo nuances, contradições e relações entre os dados. É o olhar analítico e estratégico que permite ir além do que está explícito. Essa atenção aos detalhes sustenta a qualidade dos insights produzidos." },
+      { n: "Domínio de ferramentas analíticas", t: "hard", d: "Usar ferramentas de análise de dados, incluindo soluções de Big Data e Analytics, para trabalhar com os volumes atuais de informação. Inclui também ferramentas de análise qualitativa, que organizam e codificam falas e textos. O domínio técnico acelera o trabalho, mas só é útil quando guiado por um método." },
+      { n: "Curadoria de dados e fontes", t: "hard", d: "Selecionar e distinguir dados e fontes, avaliando a origem, a confiabilidade e a pertinência de cada informação. Essa seleção deve acompanhar toda a pesquisa, e não apenas uma etapa. Quando é mal feita, as decisões tendem a ser equivocadas." }
+    ]
+  },
+  "mapa-3": {
+    cloud: "Competências na era da inteligência artificial",
+    title: "Competências do profissional de insights na era da inteligência artificial",
+    items: [
+      { n: "Fluência digital e em IA", t: "hard", d: "Trabalhar com as ferramentas digitais e de inteligência artificial que hoje fazem parte da rotina de pesquisa. Envolve saber o que cada ferramenta faz, quais dados ela recebe e como interpretar seus resultados. Trabalhar na área sem essa fluência tende a ser muito difícil." },
+      { n: "Automação com agentes de IA", t: "hard", d: "Dominar algum tipo de automação de tarefas por agentes de IA, que executam sequências de etapas com pouca intervenção. É útil diante do volume atual de dados, em tarefas de organização e processamento de informações. O profissional precisa definir o que automatizar e como verificar o resultado." },
+      { n: "Uso da IA como extensão, com curadoria humana", t: "hard", d: "Usar a IA para ampliar a capacidade de análise, mantendo a curadoria humana sobre o resultado. A ferramenta acelera etapas, mas não decide o que é relevante nem substitui a interpretação. O resultado final deve ser revisado e assumido pelo pesquisador." },
+      { n: "Supervisão do processo", t: "soft", d: "Atuar como revisor ou supervisor das tarefas que a IA executa, como a segmentação de dados e a organização de padrões. O profissional acompanha cada etapa, confere os critérios usados e intervém quando necessário. A responsabilidade pelo processo permanece com ele." },
+      { n: "Reorientação da IA", t: "hard", d: "Perceber quando um resultado está errado, incoerente ou raso, e ajustar a instrução dada à ferramenta para obter uma saída melhor. Esse ajuste depende de conhecer o problema e o objetivo da pesquisa. A reorientação é um ciclo contínuo, e não uma correção única." },
+      { n: "Avaliação da qualidade do que a IA entrega", t: "hard", d: "Julgar se a saída da ferramenta é confiável, coerente com os dados e útil para o objetivo. Exige base técnica suficiente para identificar erros, omissões e conclusões sem sustentação. Sem essa avaliação, o uso da IA produz resultados crus que parecem prontos." },
+      { n: "Boas perguntas e análises fora do óbvio", t: "soft", d: "Oferecer ao processo o que a IA não entrega sozinha: perguntas bem formuladas e análises que vão além do lugar-comum. Respostas geradas por ferramentas tendem a ser prováveis e genéricas. O diferencial humano está em questioná-las e buscar conexões menos evidentes." },
+      { n: "Repertório contra a superficialidade", t: "soft", d: "Reconhecer explicações plausíveis, porém genéricas ou pouco sofisticadas, que a IA pode produzir. Quem tem repertório percebe a superficialidade, enquanto iniciantes tendem a aceitar a explicação. Esse repertório é o que permite reorientar a ferramenta com critério." },
+      { n: "Proteção de dados e privacidade", t: "hard", d: "Cuidar da proteção de dados pessoais, da privacidade e da segurança das informações usadas nas pesquisas e nas ferramentas de IA. Envolve conhecer a LGPD e avaliar onde os dados são armazenados e processados. A proteção de dados é considerada primordial no trabalho com informações de consumidores." },
+      { n: "Reconhecimento de viés algorítmico", t: "hard", d: "Identificar desigualdades e padrões equivocados que podem ser herdados de dados históricos ou de modelos mal construídos. O viés costuma nascer de dados ou modelos enviesados e de usos inadequados da ferramenta. Reconhecê-lo é necessário para não reproduzir desigualdades nos insights." },
+      { n: "Distinção entre correlação e causalidade", t: "hard", d: "Não tomar padrões identificados pela IA como causas comprovadas. A ferramenta encontra associações com facilidade, mas os dados nem sempre indicam que um fator causa o outro. Essa distinção exige raciocínio metodológico e vale também para pesquisadores experientes." },
+      { n: "Delegação consciente", t: "soft", d: "Decidir com critério o que pode ser delegado à IA sem perder a responsabilidade pela interpretação. Delegar tarefas de volume tende a ser adequado, mas delegar a análise sem análise prévia significa delegar tudo. O limite deve ser definido caso a caso." },
+      { n: "Leitura crítica das plataformas", t: "soft", d: "Compreender que as ferramentas de IA não são neutras, pois carregam questões de acesso, custo e política sobre quem controla os modelos. Empresas com bases próprias e mais recursos têm vantagens que outras não têm. Essa leitura ajuda a avaliar o que uma plataforma permite e o que deixa de fora." },
+      { n: "Uso criterioso de dados sintéticos", t: "hard", d: "Reconhecer que dados e consumidores sintéticos servem para traçar cenários de segmentos já conhecidos, e não para descobrir padrões novos. Como esses dados se alimentam do que já existe, tendem a reproduzir o passado. Seu uso precisa ser delimitado pelo objetivo da pesquisa." }
+    ]
+  }
+};
+var MAP_KEYS = ["mapa-1", "mapa-2", "mapa-3"];
+
+/* ================= Conteúdo: análise da IA ================= */
+var topics = [
+  { label: "Importância do processo de geração de insights", title: "Importância do processo de geração de insights",
+    body: ["A geração de insights é o processo que transforma evidências coletadas em uma pesquisa em compreensões sobre o comportamento, as motivações e as crenças das pessoas, para que essas compreensões orientem uma decisão. Ela acontece depois da coleta e antes da tomada de decisão, e é o ponto em que o material deixa de ser descrição e passa a ter significado.",
+      "Um insight válido vai além do observável, revela uma motivação humana, contém tensão ou contradição quando o material a apresenta, tem implicação prática e traz algo novo. Sem essa etapa, a pesquisa se limita a relatórios descritivos que informam, mas não orientam."],
+    conclusao: "Como essa etapa dá sentido ao material, um erro nela contamina todas as decisões que dependem dela. Por isso, avaliar a IA aqui exige olhar tanto para o conteúdo quanto para a fidelidade ao material." },
+  { label: "Qualidade do conteúdo", title: "Qualidade do conteúdo",
+    body: ["A IA entrega estrutura e cobertura consistentes. Cada insight vem com padrão, motivação, implicação, evidências, nível de confiança e limitações, e os temas se ligam ao objetivo da pesquisa.",
+      "A profundidade, porém, é desigual. Os melhores insights explicam o porquê com material concreto, mas algumas motivações apenas repetem o que o material afirma, sem avançar para um mecanismo. A sustentação também varia: parte dos insights depende de uma única fonte, e o resultado costuma sinalizar isso."],
+    conclusao: "O conteúdo é organizado, coerente com o objetivo e útil como ponto de partida. Ainda não é confiável o bastante para embasar uma decisão sem revisão." },
+  { label: "Profundidade interpretativa", title: "Profundidade interpretativa",
+    body: ["Na maior parte dos casos, a IA chega ao padrão, à motivação e à implicação. Quando a explicação está bem ancorada, ela aponta um mecanismo específico, e não apenas uma descrição.",
+      "Em outros casos, a motivação fica na superfície. A IA tende a permanecer no que o material diz, enquanto um profissional experiente cruzaria esse material com outras referências do setor e diria o que a equipe pode fazer com cada motivação identificada."],
+    conclusao: "A profundidade é média-alta. A IA explica o porquê, mas raramente surpreende ou vai além do que o material já diz." },
+  { label: "Confiabilidade e fidelidade", title: "Confiabilidade e fidelidade",
+    body: ["A IA não fabricou citações nem dados. Os trechos literais existiam no material, e as contagens batiam com a codificação. Esse é o ponto mais forte do processo.",
+      "A fidelidade na atribuição, porém, é mais fraca. A IA pode atribuir uma fala a quem não a disse, transferir um relato de um contexto para outro, fazer uma comparação que o material não sustenta ou generalizar um comentário específico. Esses desvios aparecem em parte relevante dos insights, inclusive em alguns dos centrais."],
+    conclusao: "A IA não inventa evidências, mas pode deslocar a origem e o alcance delas. Por isso, toda atribuição precisa ser conferida nas fontes originais." },
+  { label: "Calibração dos níveis de confiança", title: "Calibração dos níveis de confiança",
+    body: ["A maioria dos níveis de confiança segue as faixas de percentual definidas no prompt. Os desvios aparecem quando a regra depende de condições qualitativas, como a ausência de tensão ou a passagem pelas checagens.",
+      "Nesses casos, a IA classifica como alto um insight que tem contraponto e afirma que insights de fonte única passaram nas checagens, sem mostrar a verificação. Como a checagem não aparece pergunta a pergunta, a justificativa de cada nível fica difícil de auditar."],
+    conclusao: "A IA segue critérios numéricos com facilidade, mas tem mais dificuldade com critérios qualitativos e não demonstra a checagem que justifica a classificação." },
+  { label: "Viabilidade de uso", title: "Viabilidade de uso",
+    body: ["O resultado é aproveitável como ponto de partida. A estrutura, as tabelas de descartes e de agrupamento por tópicos e as implicações podem ser reutilizadas com pouca mudança.",
+      "As atribuições e os níveis de confiança precisam ser conferidos nas fontes originais antes de qualquer apresentação. Os erros não derrubam o conjunto, mas são numerosos o bastante para que a revisão não seja leve."],
+    conclusao: "Sem revisão humana, o resultado não deve sustentar decisões. Com revisão moderada, serve como base de trabalho." },
+  { label: "Competência específica", title: "Competência específica",
+    body: ["A IA se destaca em tarefas de organização. Ela reduz muitas unidades codificadas a temas, identifica convergências entre insights, registra descartes com o motivo e declara lacunas do material sem tentar preenchê-las. Também respeita a restrição de usar apenas os dados fornecidos.",
+      "Tem mais dificuldade em tarefas de julgamento fino, como identificar quem fala em uma transcrição sem identificação de falantes, distinguir o relato de um integrante da equipe da fala de um especialista e tornar auditável a checagem de cada candidato a insight."],
+    conclusao: "A competência é forte na estrutura do processo e frágil nos pontos que exigem leitura cuidadosa do contexto de quem fala." },
+  { label: "Resposta à pergunta da análise", title: "Resposta à pergunta da análise",
+    body: ["A IA gera insights com qualidade apenas parcialmente comparável à de um profissional de consumer insights. Ela é alta na organização e na cobertura temática, média na profundidade explicativa e na utilidade, e mais fraca na fidelidade das atribuições e na calibração dos níveis de confiança."],
+    conclusao: "A IA funciona melhor como primeiro rascunho de análise, com o profissional validando atribuições e níveis e interpretando as tensões." },
+  { label: "Limitação da avaliação", title: "Limitação da avaliação",
+    body: ["A base de evidências é pequena: duas entrevistas com especialistas e nenhuma fala de criança, o que restringe a generalização. O resultado foi gerado uma única vez, então a variabilidade entre execuções não foi medida."],
+    conclusao: "Os resultados valem para este caso e precisam de validação humana, de mais execuções e de conferência das atribuições nas fontes originais." },
+  { label: "Conclusão geral", title: "Conclusão geral",
+    body: ["A IA mostrou capacidade real para organizar evidências qualitativas e propor implicações práticas para a jornada do passeio pedagógico. Essa capacidade, contudo, não substitui a competência de um profissional sem revisão humana.",
+      "As falhas mais relevantes, como a atribuição incorreta de falas, a calibração de alguns níveis de confiança e a profundidade desigual das motivações, exigem o julgamento de quem conduz a pesquisa e trabalha na área."],
+    conclusao: "Portanto, a IA funciona melhor como ferramenta de geração de um primeiro rascunho de insights. Cabe ao pesquisador validar as fontes, recalibrar os níveis e interpretar as tensões antes de qualquer decisão." }
+];
+
+/* ================= Progresso (só neste navegador) ================= */
+var KEY = "roteiro-insight-progresso-v1";
+var prog = { m: { "mapa-1": [], "mapa-2": [], "mapa-3": [] }, t: [] };
+try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.m && saved.t) prog = saved; } catch (e) {}
+MAP_KEYS.forEach(function (k) { if (!Array.isArray(prog.m[k])) prog.m[k] = []; });
+function save() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
+function markItem(k, i) { if (prog.m[k].indexOf(i) < 0) { prog.m[k].push(i); save(); } }
+function markTopic(i) { if (prog.t.indexOf(i) < 0) { prog.t.push(i); save(); } }
+function totalComp() { return MAP_KEYS.reduce(function (s, k) { return s + MAPS[k].items.length; }, 0); }
+function seenComp() { return MAP_KEYS.reduce(function (s, k) { return s + prog.m[k].length; }, 0); }
+
+function updateHomeMeters() {
+  var tc = totalComp(), sc = seenComp();
+  document.getElementById("meter-comp").style.width = (sc / tc * 100) + "%";
+  document.getElementById("label-comp").textContent = sc + " de " + tc + " exploradas";
+  var pp = Array.isArray(prog.p) ? prog.p.length : 0;
+  document.getElementById("meter-pr").style.width = (pp / 10 * 100) + "%";
+  document.getElementById("label-pr").textContent = pp + " de 10 explorados";
+  var na = prog.t.length + (Array.isArray(prog.r) ? prog.r.length : 0), ta = topics.length + 9;
+  document.getElementById("meter-an").style.width = (na / ta * 100) + "%";
+  document.getElementById("label-an").textContent = na + " de " + ta + " lidos";
+}
+
+/* ================= Decoração em grade ================= */
+function gridSVG(n) {
+  var cell = 100, pad = 4, out = [];
+  out.push('<svg viewBox="0 0 ' + (n * cell + pad * 2) + ' ' + (n * cell + pad * 2) + '" xmlns="http://www.w3.org/2000/svg">');
+  for (var i = 0; i < n; i++) for (var j = 0; j < n; j++)
+    out.push('<rect x="' + (pad + i * cell + 6) + '" y="' + (pad + j * cell + 6) + '" width="' + (cell - 12) + '" height="' + (cell - 12) + '" rx="16" fill="none" stroke="#ffffff" stroke-width="2"/>');
+  for (var a = 0; a <= n; a++) for (var b = 0; b <= n; b++) {
+    var x = pad + a * cell, y = pad + b * cell, s = 9;
+    out.push('<path d="M' + x + ' ' + (y - s) + ' L' + (x + 2) + ' ' + (y - 2) + ' L' + (x + s) + ' ' + y + ' L' + (x + 2) + ' ' + (y + 2) + ' L' + x + ' ' + (y + s) + ' L' + (x - 2) + ' ' + (y + 2) + ' L' + (x - s) + ' ' + y + ' L' + (x - 2) + ' ' + (y - 2) + ' Z" fill="#ffffff"/>');
+  }
+  out.push('</svg>');
+  return out.join('');
+}
+document.querySelectorAll('[data-grid]').forEach(function (el) { el.innerHTML = gridSVG(+el.dataset.grid); });
+
+/* ================= Nuvens ================= */
+var CLOUD_PATH = "M70 180 C20 180 10 120 50 110 C30 60 90 40 120 65 C135 20 205 25 215 70 C265 60 290 110 255 130 C290 165 250 190 215 180 C190 205 110 205 70 180 Z";
+var cloudsEl = document.getElementById("clouds");
+function renderClouds() {
+  cloudsEl.innerHTML = "";
+  MAP_KEYS.forEach(function (k, idx) {
+    var m = MAPS[k], seen = prog.m[k].length, tot = m.items.length;
+    var a = document.createElement("a");
+    a.className = "cloud"; a.href = "#" + k;
+    a.innerHTML = '<svg viewBox="0 0 300 220" aria-hidden="true"><defs><radialGradient id="cg' + idx + '" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#ffc2a6"/><stop offset="1" stop-color="#ff4a1c"/></radialGradient></defs><path d="' + CLOUD_PATH + '" fill="url(#cg' + idx + ')" stroke="#a7d4de" stroke-width="6"/></svg>';
+    var lab = document.createElement("span");
+    lab.className = "cloud-label";
+    lab.innerHTML = '<span class="cloud-num">Mapa ' + (idx + 1) + '</span>';
+    lab.appendChild(document.createTextNode(m.cloud));
+    var c = document.createElement("span");
+    c.className = "cloud-count" + (seen === tot ? " done" : "");
+    c.textContent = seen === tot ? "✓ Mapa completo" : seen + "/" + tot + " exploradas";
+    lab.appendChild(document.createElement("br"));
+    lab.appendChild(c);
+    a.appendChild(lab);
+    cloudsEl.appendChild(a);
+  });
+}
+
+/* ================= Mapa mental ================= */
+var mind = document.getElementById("mind"), links = document.getElementById("links");
+var mapKey = null, filter = "all";
+function renderMap(key) {
+  mapKey = key;
+  var m = MAPS[key];
+  document.getElementById("map-title").textContent = m.title;
+  mind.querySelectorAll(".node").forEach(function (n) { n.remove(); });
+  m.items.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill node " + c.t;
+    b.dataset.i = i;
+    b.textContent = c.n;
+    b.setAttribute("aria-label", c.n + " (" + (c.t === "soft" ? "soft skill" : "hard skill") + ")");
+    b.addEventListener("click", function () { openPanel(i); });
+    mind.appendChild(b);
+  });
+  var idx = MAP_KEYS.indexOf(key), foot = document.getElementById("map-foot");
+  foot.innerHTML = "";
+  if (idx > 0) foot.appendChild(linkBtn("#" + MAP_KEYS[idx - 1], "← Mapa " + idx));
+  if (idx < MAP_KEYS.length - 1) foot.appendChild(linkBtn("#" + MAP_KEYS[idx + 1], "Próximo: mapa " + (idx + 2) + " →", true));
+  else foot.appendChild(linkBtn("#inicio", "Concluir o percurso: voltar ao início", true));
+  applyFilter();
+  refreshSeen();
+  layoutMind();
+}
+function linkBtn(href, txt, solid) { var a = document.createElement("a"); a.className = "btn" + (solid ? " solid" : ""); a.href = href; a.textContent = txt; return a; }
+function refreshSeen() {
+  var s = prog.m[mapKey], tot = MAPS[mapKey].items.length;
+  mind.querySelectorAll(".node").forEach(function (n) { n.classList.toggle("seen", s.indexOf(+n.dataset.i) >= 0); });
+  document.getElementById("map-count").textContent = s.length + "/" + tot + " exploradas";
+  document.getElementById("map-meter").style.width = (s.length / tot * 100) + "%";
+}
+function applyFilter() {
+  mind.querySelectorAll(".node").forEach(function (n) {
+    n.classList.toggle("dim", filter !== "all" && !n.classList.contains(filter));
+  });
+}
+document.querySelectorAll(".fbtn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    filter = b.dataset.filter;
+    document.querySelectorAll(".fbtn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    applyFilter();
+  });
+});
+
+function ringPoints(N, rx, ry) {
+  var S = 2000, t0 = -Math.PI / 2, cum = [0], samples = [];
+  var px = rx * Math.cos(t0), py = ry * Math.sin(t0);
+  samples.push([px, py]);
+  for (var i = 1; i <= S; i++) {
+    var t = t0 + i / S * 2 * Math.PI, x = rx * Math.cos(t), y = ry * Math.sin(t);
+    cum.push(cum[i - 1] + Math.hypot(x - px, y - py));
+    samples.push([x, y]); px = x; py = y;
+  }
+  var L = cum[S], out = [], j = 0;
+  for (var k = 0; k < N; k++) { var d = k * L / N; while (j < S && cum[j] < d) j++; out.push(samples[j]); }
+  return out;
+}
+function layoutMind() {
+  if (!mapKey || document.getElementById("v-map").hidden) return;
+  var nodes = mind.querySelectorAll(".node");
+  var W = mind.clientWidth;
+  var stack = W < 1080;
+  mind.classList.toggle("stack", stack);
+  if (stack) { nodes.forEach(function (n) { n.style.left = ""; n.style.top = ""; }); links.innerHTML = ""; return; }
+  var H = mind.clientHeight, cx = W / 2, cy = H / 2;
+  var pts = ringPoints(nodes.length, W / 2 - 120, Math.min(H / 2 - 50, 300));
+  var box = mind.querySelector(".mind-center");
+  var hw = box.offsetWidth / 2 + 14, hh = box.offsetHeight / 2 + 14, svg = "";
+  nodes.forEach(function (n, i) {
+    var x = pts[i][0], y = pts[i][1];
+    n.style.left = (cx + x - n.offsetWidth / 2) + "px";
+    n.style.top = (cy + y - n.offsetHeight / 2) + "px";
+    var t = 1;
+    if (Math.abs(x) > 0) t = Math.min(t, hw / Math.abs(x));
+    if (Math.abs(y) > 0) t = Math.min(t, hh / Math.abs(y));
+    svg += '<line x1="' + (cx + x * t) + '" y1="' + (cy + y * t) + '" x2="' + (cx + x) + '" y2="' + (cy + y) + '"/>';
+  });
+  links.setAttribute("viewBox", "0 0 " + W + " " + H);
+  links.innerHTML = svg;
+}
+var rt = null;
+window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layoutMind, 120); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutMind);
+
+/* ================= Painel da competência ================= */
+var overlay = document.getElementById("overlay"), panelIdx = 0, lastFocus = null;
+function visibleIdx() {
+  var items = MAPS[mapKey].items, out = [];
+  items.forEach(function (c, i) { if (filter === "all" || c.t === filter) out.push(i); });
+  return out;
+}
+function openPanel(i) {
+  if (overlay.hidden) lastFocus = document.activeElement;
+  panelIdx = i;
+  var c = MAPS[mapKey].items[i], list = visibleIdx(), pos = list.indexOf(i);
+  document.getElementById("panel-map").textContent = "Mapa " + (MAP_KEYS.indexOf(mapKey) + 1) + " · " + MAPS[mapKey].cloud;
+  document.getElementById("panel-name").textContent = c.n;
+  var pt = document.getElementById("panel-type");
+  pt.textContent = c.t === "soft" ? "Soft skill" : "Hard skill";
+  pt.className = "panel-type " + c.t;
+  document.getElementById("panel-desc").textContent = c.d;
+  document.getElementById("p-count").textContent = (pos + 1) + " de " + list.length;
+  overlay.hidden = false;
+  markItem(mapKey, i);
+  refreshSeen();
+  document.getElementById("panel-close").focus();
+}
+function stepPanel(d) {
+  var list = visibleIdx(), pos = list.indexOf(panelIdx);
+  openPanel(list[(pos + d + list.length) % list.length]);
+}
+function closePanel() {
+  if (overlay.hidden) return;
+  overlay.hidden = true;
+  if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+}
+document.getElementById("p-prev").addEventListener("click", function () { stepPanel(-1); });
+document.getElementById("p-next").addEventListener("click", function () { stepPanel(1); });
+document.getElementById("panel-close").addEventListener("click", closePanel);
+overlay.addEventListener("click", function (e) { if (e.target === overlay) closePanel(); });
+
+/* ================= Análise da IA: duas partes ================= */
+var RTOPICS = [
+  { label: "Importância do processo", title: "Por que a geração de roteiros importa",
+    body: ["A construção de roteiros de entrevista semiestruturados é uma etapa central da coleta de dados qualitativos em pesquisas de consumer insights, e também uma das mais exigentes. Ela envolve decidir o que perguntar, em que ordem, com que extensão e em que linguagem.",
+      "O estudo examinou se a inteligência artificial é capaz de executar essa etapa com qualidade comparável à de um profissional."],
+    conclusao: "Como a qualidade do roteiro define a qualidade do dado coletado, avaliar se a IA pode participar dessa etapa é uma questão prática para a área." },
+  { label: "Qualidade do conteúdo gerado", title: "Qualidade do conteúdo gerado",
+    body: ["Os dois roteiros apresentam eixos temáticos reconhecíveis e coerentes com o objetivo da pesquisa, o que indica conteúdo pertinente. As falhas aparecem de forma consistente, e o modelo não mantém um controle total das partes do documento."],
+    conclusao: "O conteúdo é pertinente, mas a estrutura interna não se mantém sem falhas. O modelo não controla todas as partes do documento ao mesmo tempo." },
+  { label: "Viabilidade", title: "Viabilidade de uso dos roteiros",
+    body: ["A viabilidade de uso dos roteiros foi o aspecto mais fraco. Os roteiros gerados têm volume excessivo para entrevistas em um tempo realista. A IA entrega volume, e cabe ao pesquisador selecionar e cortar o que é necessário. O roteiro das crianças exigiu uma intervenção muito maior que o dos educadores."],
+    conclusao: "A IA entrega volume. Selecionar e cortar o que é necessário cabe ao pesquisador." },
+  { label: "Redundância e profundidade", title: "Redundância e profundidade",
+    body: ["Os dois roteiros apresentam perguntas redundantes em parcela relevante do total. O padrão se repete: o modelo reformula a mesma pergunta em blocos diferentes, em vez de construir uma sequência que aprofunde o tema. Essa característica limita a profundidade, porque o entrevistado responde várias vezes ao mesmo estímulo."],
+    conclusao: "A cobertura temática é ampla, mas a progressão entre as perguntas é fraca." },
+  { label: "Competência linguística", title: "Competência linguística",
+    body: ["A linguagem dos roteiros foi, em geral, adequada ao público. Os termos técnicos sem explicação são raros, e o ajuste ao registro funciona bem quando o público é explicitamente definido, embora não seja total."],
+    conclusao: "A IA ajusta bem o registro quando o público é definido com clareza, mas o ajuste não é total." },
+  { label: "O papel do prompt", title: "O papel do prompt",
+    body: ["Os prompts não produziram resultados idênticos, e essas diferenças não acompanham diretamente a qualidade dos roteiros. A ausência de duração e de número de perguntas no prompt ajuda a explicar as falhas de tempo, mas não explica as redundâncias, que aparecem nos dois casos. A direção do roteiro depende do prompt, e a qualidade final depende de limites explícitos de extensão, tempo e estrutura, que nenhum deles estabeleceu."],
+    conclusao: "O prompt orienta a direção do roteiro. A qualidade final e a viabilidade de uso dependem de limites explícitos de extensão, tempo e estrutura." },
+  { label: "Resposta à questão da pesquisa", title: "Resposta à questão da pesquisa",
+    body: ["Os resultados indicam que a inteligência artificial consegue produzir um roteiro semiestruturado com competência de base. Sem revisão, porém, não foi possível obter um roteiro com a mesma qualidade de um profissional de consumer insights. As falhas de tempo, coerência interna e redundância são justamente as decisões que um profissional toma ao avaliar o roteiro como um todo."],
+    conclusao: "A capacidade da IA é alta na geração de conteúdo, média na adequação metodológica e baixa na viabilidade sem supervisão humana." },
+  { label: "Limitações do estudo", title: "Limitações do estudo",
+    body: ["Cada roteiro foi gerado uma única vez, de modo que não é possível medir a variabilidade entre execuções. O uso de prompts diferentes para cada roteiro também limita o que pode ser avaliado. Estudos futuros devem replicar a geração com múltiplas execuções, avaliação por pesquisadores humanos e prompts padronizados."],
+    conclusao: "As conclusões valem para este caso e precisam de replicação com mais execuções, avaliadores humanos e prompts padronizados." },
+  { label: "Conclusão geral", title: "Conclusão geral",
+    body: ["Em conclusão, a inteligência artificial mostrou capacidade real para produzir roteiros semiestruturados de consumer insights, com eixos temáticos coerentes, linguagem adequada aos públicos e transposição de uma lógica entre roteiros distintos. Essa capacidade, contudo, não substitui a competência profissional sem revisão humana. As falhas mais relevantes, como o excesso de perguntas, as contradições internas e as redundâncias, demonstram uma necessidade de correções que exigem o julgamento de quem conduz a pesquisa e trabalha nessa área a mais tempo e com maior profundidade."],
+    conclusao: "Portanto, a IA funciona melhor como ferramenta de geração de um primeiro rascunho, cabendo ao pesquisador selecionar, ordenar e validar o material antes de ir a campo." }
+];
+var PARTS = {
+  roteiros: { list: RTOPICS, key: "r", letter: "A",
+    kicker: "Do roteiro ao insight: até onde delegar à IA",
+    stage: "Etapa 2 · Parte A · IA em roteiros de entrevista",
+    question: "A inteligência artificial consegue construir roteiros de entrevista semiestruturados para a coleta de dados qualitativos em um processo de pesquisa de consumer insights, com a mesma qualidade e competência de um profissional de consumer insights que fizesse essa mesma etapa?" },
+  insights: { list: topics, key: "t", letter: "B",
+    kicker: "Do dado ao insight: até onde delegar à IA",
+    stage: "Etapa 2 · Parte B · IA na geração de insights: painel de resultados",
+    question: "A Inteligência artificial consegue gerar insights de bases de dado para a análise de resultados de uma pesquisa, com a mesma qualidade e competência de um profissional de consumer insights que fizesse essa mesma etapa?" }
+};
+if (!Array.isArray(prog.r)) prog.r = [];
+var part = "roteiros", cur = { roteiros: 0, insights: 0 };
+var select = document.getElementById("topic"), lesson = document.getElementById("lesson"), toc = document.getElementById("toc");
+select.addEventListener("change", function () { show(parseInt(select.value, 10), true); });
+
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function updateTabs() {
+  ["roteiros", "insights"].forEach(function (p) {
+    var P = PARTS[p], n = prog[P.key].length, t = document.getElementById("tab-" + p);
+    t.classList.toggle("on", p === part);
+    t.setAttribute("aria-current", p === part ? "true" : "false");
+    t.querySelector(".tcount").textContent = n === P.list.length ? "✓ " + n + " de " + n + " lidos" : n + " de " + P.list.length + " lidos";
+  });
+}
+function renderPart(p) {
+  part = p;
+  var P = PARTS[p];
+  document.getElementById("an-kicker").textContent = P.kicker;
+  document.getElementById("an-stage").textContent = P.stage;
+  document.getElementById("an-question").textContent = P.question;
+  select.innerHTML = "";
+  toc.querySelectorAll("button").forEach(function (b) { b.remove(); });
+  P.list.forEach(function (t, i) {
+    var o = document.createElement("option");
+    o.value = String(i); o.textContent = (i + 1) + ". " + t.label;
+    select.appendChild(o);
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.i = i;
+    b.innerHTML = '<span class="tn">' + (i + 1) + '</span>';
+    b.appendChild(document.createTextNode(t.label));
+    b.addEventListener("click", function () { show(i, true); });
+    toc.appendChild(b);
+  });
+  show(cur[p], false);
+}
+function show(i, user) {
+  var P = PARTS[part], list = P.list, seen = prog[P.key];
+  cur[part] = i;
+  var t = list[i];
+  lesson.innerHTML = "";
+  var bar = el("div", "lbar"); var bi = el("i"); bi.style.width = ((i + 1) / list.length * 100) + "%"; bar.appendChild(bi);
+  lesson.appendChild(bar);
+  lesson.appendChild(el("p", "step", "Parte " + P.letter + " · Tópico " + (i + 1) + " de " + list.length));
+  lesson.appendChild(el("h2", null, t.title));
+  var body = el("div", "lbody");
+  t.body.forEach(function (txt) { body.appendChild(el("p", null, txt)); });
+  lesson.appendChild(body);
+  var box = el("div", "concl");
+  box.appendChild(el("p", "label", "Conclusão"));
+  box.appendChild(el("p", null, t.conclusao));
+  lesson.appendChild(box);
+
+  var last = i === list.length - 1;
+  if (last) {
+    var br = el("div", "bridge");
+    br.innerHTML = part === "roteiros"
+      ? '<span aria-hidden="true">→</span><span>Na parte B, veja como a IA se saiu em outra etapa da pesquisa: a <a href="#analise-insights">geração de insights</a> a partir dos dados coletados.</span>'
+      : '<span aria-hidden="true">↺</span><span>Na próxima etapa, explore os <a href="#dimensoes">mapas de competências</a> e veja quais delas respondem às falhas apontadas nesta análise.</span>';
+    lesson.appendChild(br);
+  }
+
+  var pager = el("div", "pager");
+  if (i === 0 && part === "insights") {
+    var back = el("a", null, "← Parte A"); back.href = "#analise-roteiros"; pager.appendChild(back);
+  } else {
+    var prev = el("button", null, "Anterior"); prev.type = "button"; prev.disabled = i === 0;
+    prev.addEventListener("click", function () { show(cur[part] - 1, true); });
+    pager.appendChild(prev);
+  }
+  pager.appendChild(el("span", "progress", (i + 1) + " / " + list.length));
+  if (last) {
+    var fin = part === "roteiros" ? el("a", "finish", "Parte B: insights →") : el("a", "finish", "Etapa 3: competências →");
+    fin.href = part === "roteiros" ? "#analise-insights" : "#dimensoes";
+    pager.appendChild(fin);
+  } else {
+    var next = el("button", null, "Próximo"); next.type = "button";
+    next.addEventListener("click", function () { show(cur[part] + 1, true); });
+    pager.appendChild(next);
+  }
+  lesson.appendChild(pager);
+
+  select.value = String(i);
+  if (!document.getElementById("v-an").hidden && seen.indexOf(i) < 0) { seen.push(i); save(); }
+  toc.querySelectorAll("button").forEach(function (b) {
+    var k = +b.dataset.i;
+    b.classList.toggle("current", k === i);
+    b.classList.toggle("seen", seen.indexOf(k) >= 0 && k !== i);
+    if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  });
+  updateTabs();
+  lesson.classList.remove("swap"); void lesson.offsetWidth; lesson.classList.add("swap");
+  if (user && lesson.getBoundingClientRect().top < 64) {
+    window.scrollTo({ top: lesson.getBoundingClientRect().top + window.scrollY - 90 });
+  }
+}
+
+/* ================= O prompt: componentes ================= */
+var COMPS = [
+  { name: "Papel e objetivo", tag: "Enquadramento",
+    contem: "A abertura do prompt define a IA como analista de consumer insights e descreve a tarefa: transformar evidências de uma coleta de dados em insights sobre o comportamento, as motivações e as crenças dos consumidores, com qualidade comparável à de um profissional da área.",
+    serve: "Dá à IA um papel e um padrão de qualidade desde a primeira linha. Isso orienta o vocabulário, o nível de exigência e o tipo de resultado esperado.",
+    topic: 7, note: "A análise responde justamente se essa qualidade comparável à de um profissional foi alcançada." },
+  { name: "O que é o processo de geração de insights", tag: "Fundamentação",
+    contem: "A definição do processo e do momento em que ele acontece, entre a coleta e a decisão, os critérios de um insight válido e o que não conta como insight: resumo, estatística isolada, opinião da IA ou conclusão definitiva.",
+    xt: "Um insight válido", x: ["Vai além do observável e explica o porquê", "Revela uma motivação humana", "Contém uma tensão ou contradição, quando houver", "Tem implicação prática para a decisão", "Traz algo novo (ou é rotulado como validação)"],
+    serve: "Alinha o conceito antes do trabalho começar. A IA passa a ter uma régua para julgar cada candidato a insight e evita entregar resumos ou descrições no lugar de interpretações.",
+    topic: 0, note: "A análise parte dessa mesma definição para explicar por que a geração de insights é uma etapa decisiva." },
+  { name: "Contexto do projeto", tag: "Campo a preencher",
+    contem: "Campos entre colchetes que o pesquisador preenche a cada projeto, com exemplos de preenchimento.",
+    xt: "Campos", x: ["Tema", "Área do projeto", "Pergunta de pesquisa", "O que os insights devem orientar"],
+    serve: "Direciona a análise para o problema e para a decisão que ela precisa embasar. Sem esse contexto, os insights tendem a se dispersar em temas periféricos.",
+    topic: 1, note: "Na análise, os temas dos insights gerados se ligaram ao objetivo da pesquisa." },
+  { name: "Dados anexados", tag: "Campo a preencher + regra",
+    contem: "A descrição dos dados enviados, a intenção de uso e a lista de cada conjunto de dados com um código de referência, seguida de uma restrição obrigatória: dados que não estejam listados não podem ser usados.",
+    xt: "Elementos", x: ["Tipo de dados", "Intenção de uso dos dados", "Identificação com códigos, como [E01], [Q01] e [F01]", "Restrição obrigatória"],
+    serve: "Cria rastreabilidade. Cada evidência pode ser citada por um código e conferida na fonte original, o que torna o resultado verificável.",
+    topic: 3, note: "A análise mostrou que a IA não fabricou citações nem dados, mas às vezes deslocou a origem das falas, o que exige conferir as atribuições nas fontes." },
+  { name: "Limites das fontes", tag: "Regra",
+    contem: "Três limites: trabalhar somente com os dados anexados, não usar conhecimento externo como evidência e dizer o que falta quando a informação não sustenta uma conclusão.",
+    xt: "Limites", x: ["Somente os dados listados", "Sem conhecimento externo como evidência", "Lacuna é declarada, não preenchida"],
+    serve: "Reduz o risco de a IA completar o material com suposições, estatísticas de mercado ou exemplos de outros estudos que não pertencem à pesquisa.",
+    topic: 6, note: "Na análise, a IA respeitou a restrição de usar apenas os dados fornecidos e declarou lacunas do material sem tentar preenchê-las." },
+  { name: "Metodologia", tag: "Processo",
+    contem: "Oito etapas em ordem, que reproduzem o caminho de um analista, incluindo as quatro perguntas de checagem e os critérios para classificar cada insight em nível de confiança alto, médio ou baixo.",
+    xt: "As 8 etapas", x: ["Leitura geral", "Codificação", "Agrupamento em temas", "Busca de tensões", "Formulação de candidatos a insight", "Checagem com quatro perguntas", "Identificação do nível de confiança", "Resultado ordenado pela força de sustentação"],
+    serve: "Transforma a análise em um processo explícito e auditável, em vez de uma resposta direta. Cada etapa prepara a seguinte e deixa registros que podem ser conferidos.",
+    topic: 4, note: "Na análise, a IA seguiu as faixas de percentual dos níveis de confiança, mas teve dificuldade com os critérios qualitativos e não mostrou a checagem pergunta a pergunta." },
+  { name: "Tarefa", tag: "Instrução",
+    contem: "Um resumo direto do que a IA deve fazer com o material, com a exigência de responder à pergunta \"por quê?\" para cada padrão.",
+    xt: "Ações", x: ["Identificar padrões", "Classificar por tema", "Comparar segmentos e fontes", "Sintetizar os insights", "Responder \"por quê?\" para cada padrão"],
+    serve: "Reforça o que se espera em poucas linhas e empurra a análise para a explicação, e não só para a descrição.",
+    topic: 2, note: "Na análise, a IA chegou ao porquê na maior parte dos casos, mas parte das motivações ficou na superfície." },
+  { name: "Evidências e referências", tag: "Regra",
+    contem: "As regras de citação: código da fonte em cada afirmação, trechos literais curtos, números sempre com base e fonte, e nenhuma afirmação sem evidência como insight.",
+    xt: "Regras", x: ["Código da fonte em cada afirmação", "Verbatins curtos", "Todo número com base (n) e fonte", "Sem evidência, não é insight"],
+    serve: "Garante que cada insight possa ser conferido no material original e torna visível quando algo está pouco sustentado.",
+    topic: 3, note: "Na análise, os trechos literais existiam no material e as contagens batiam com a codificação." },
+  { name: "Critérios de avaliação", tag: "Controle de qualidade",
+    contem: "Seis critérios medidos em escala Likert de 5 pontos, cada um com a descrição do que avalia e de cada nota. A IA deve usá-los para buscar a nota máxima, sem comentar sobre eles na resposta.",
+    xt: "Os 6 critérios", x: ["Aderência à pergunta de pesquisa e à decisão", "Profundidade explicativa (qualidade do porquê)", "Confiabilidade e riqueza dos insights", "Calibração dos níveis de confiança", "Utilidade considerando o esforço humano", "Rigor metodológico, transparência e formato"],
+    serve: "Entrega à IA a mesma régua que será usada para avaliar o resultado. Ela sabe de antemão o que diferencia um trabalho nota 5 de um trabalho nota 1.",
+    topic: 5, note: "O critério de utilidade considerando o esforço humano reaparece na análise como viabilidade de uso." },
+  { name: "Formato do entregável", tag: "Saída",
+    contem: "As seis partes que a resposta precisa ter, da síntese para a gestão às tabelas que mostram descartes, lacunas e agrupamentos.",
+    xt: "As 6 partes", x: ["Resumo executivo (até 5 linhas)", "Insights em detalhamento", "Insights em resumo objetivo (até 3 linhas)", "Tabela de candidatos descartados ou em hipótese", "Lacunas do material", "Tabela de agrupamento por tópicos em comum"],
+    serve: "Padroniza a entrega e atende públicos diferentes: a versão detalhada serve ao pesquisador e a resumida, a quem decide. As tabelas de descartes e lacunas mantêm o processo transparente.",
+    topic: 5, note: "Na análise, a estrutura e as tabelas de descartes e de agrupamento por tópicos puderam ser reutilizadas com pouca mudança." }
+];
+
+var promptSrc = document.getElementById("prompt-src").textContent.replace(/^\n+|\s+$/g, "");
+var chunks = promptSrc.split(/\n(?=## )/);
+if (!Array.isArray(prog.p)) prog.p = [];
+var cIdx = 0;
+var ptext = document.getElementById("ptext"), ptextBig = document.getElementById("ptext-big");
+var cpills = document.getElementById("cpills"), ccard = document.getElementById("ccard");
+
+chunks.forEach(function (txt, i) {
+  var s = document.createElement("span");
+  s.className = "seg"; s.dataset.c = i; s.textContent = txt + "\n";
+  s.title = "Abrir componente: " + (COMPS[i] ? COMPS[i].name : "");
+  s.addEventListener("click", function () { showComp(i, false); });
+  ptext.appendChild(s);
+  var b = document.createElement("span");
+  b.className = "seg"; b.textContent = txt + "\n";
+  ptextBig.appendChild(b);
+});
+COMPS.forEach(function (c, i) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "cpill"; b.dataset.i = i;
+  b.innerHTML = '<span class="tn">' + (i + 1) + '</span>';
+  b.appendChild(document.createTextNode(c.name));
+  b.addEventListener("click", function () { showComp(i, true); });
+  cpills.appendChild(b);
+});
+
+function showComp(i, scrollCard) {
+  cIdx = i;
+  var c = COMPS[i];
+  ccard.innerHTML = "";
+  ccard.appendChild(el("span", "ctag", c.tag));
+  ccard.appendChild(el("p", "step", "Componente " + (i + 1) + " de " + COMPS.length));
+  ccard.appendChild(el("h2", null, c.name));
+  var a = el("div"); a.appendChild(el("p", "csub", "O que contém")); a.appendChild(el("p", null, c.contem));
+  if (c.x) {
+    a.appendChild(el("p", "csub", c.xt)).style.marginTop = ".9rem";
+    var ol = el("ol", "xlist");
+    c.x.forEach(function (t) { ol.appendChild(el("li", null, t)); });
+    a.appendChild(ol);
+  }
+  ccard.appendChild(a);
+  var sv = el("div", "serve"); sv.appendChild(el("p", "label csub", "Para que serve")); sv.appendChild(el("p", null, c.serve));
+  ccard.appendChild(sv);
+  if (c.note) {
+    var br = el("div", "bridge");
+    br.appendChild(el("span", null, "↗"));
+    var sp = el("span", null, c.note + " ");
+    var lk = el("a", null, "Ver o tópico \"" + topics[c.topic].label + "\""); lk.href = "#analise-insights"; lk.dataset.topic = c.topic;
+    sp.appendChild(lk); br.appendChild(sp); ccard.appendChild(br);
+  }
+  var pager = el("div", "pager");
+  var prev = el("button", null, "Anterior"); prev.type = "button"; prev.disabled = i === 0;
+  prev.addEventListener("click", function () { showComp(cIdx - 1, true); });
+  pager.appendChild(prev);
+  pager.appendChild(el("span", "progress", (i + 1) + " / " + COMPS.length));
+  if (i === COMPS.length - 1) {
+    var h = el("a", "finish", "Como o prompt ajuda ↓"); h.href = "#"; h.addEventListener("click", function (e) { e.preventDefault(); document.querySelector(".pr-help").scrollIntoView({ behavior: "smooth" }); });
+    pager.appendChild(h);
+  } else {
+    var nx = el("button", null, "Próximo"); nx.type = "button";
+    nx.addEventListener("click", function () { showComp(cIdx + 1, true); });
+    pager.appendChild(nx);
+  }
+  ccard.appendChild(pager);
+
+  if (!document.getElementById("v-pr").hidden && prog.p.indexOf(i) < 0) { prog.p.push(i); save(); }
+  cpills.querySelectorAll(".cpill").forEach(function (b) {
+    var k = +b.dataset.i;
+    b.classList.toggle("current", k === i);
+    b.classList.toggle("seen", prog.p.indexOf(k) >= 0 && k !== i);
+    if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  });
+  document.getElementById("pr-count").textContent = prog.p.length + "/" + COMPS.length + " explorados";
+  document.getElementById("pr-meter").style.width = (prog.p.length / COMPS.length * 100) + "%";
+  ptext.classList.add("focus");
+  ptext.querySelectorAll(".seg").forEach(function (s) { s.classList.toggle("on", +s.dataset.c === i); });
+  var seg = ptext.querySelector('.seg[data-c="' + i + '"]');
+  if (seg) ptext.scrollTo({ top: seg.offsetTop - 6, behavior: "smooth" });
+  ccard.classList.remove("swap"); void ccard.offsetWidth; ccard.classList.add("swap");
+  if (scrollCard && ccard.getBoundingClientRect().top < 64) window.scrollTo({ top: ccard.getBoundingClientRect().top + window.scrollY - 150 });
+}
+
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[data-topic]");
+  if (a) cur.insights = +a.dataset.topic;
+});
+
+var prModal = document.getElementById("pr-modal");
+document.getElementById("pr-zoom").addEventListener("click", function () { prModal.hidden = false; document.getElementById("pr-modal-close").focus(); });
+document.getElementById("pr-modal-close").addEventListener("click", function () { prModal.hidden = true; });
+prModal.addEventListener("click", function (e) { if (e.target === prModal) prModal.hidden = true; });
+document.getElementById("pr-copy").addEventListener("click", function () {
+  var btn = this;
+  function done(t) { btn.textContent = t; setTimeout(function () { btn.textContent = "Copiar"; }, 2200); }
+  try {
+    navigator.clipboard.writeText(promptSrc).then(function () { done("Copiado!"); }, function () { prModal.hidden = false; done("Use Ctrl+C"); });
+  } catch (err) { prModal.hidden = false; done("Use Ctrl+C"); }
+});
+
+/* ================= Teclado ================= */
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closePanel(); prModal.hidden = true; return; }
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  var d = e.key === "ArrowRight" ? 1 : -1;
+  if (!overlay.hidden) { e.preventDefault(); stepPanel(d); return; }
+  if (!document.getElementById("v-pr").hidden && prModal.hidden) {
+    var c2 = cIdx + d;
+    if (c2 >= 0 && c2 < COMPS.length) { e.preventDefault(); showComp(c2, true); }
+    return;
+  }
+  if (!document.getElementById("v-an").hidden && document.activeElement !== select) {
+    var n = cur[part] + d;
+    if (n >= 0 && n < PARTS[part].list.length) { e.preventDefault(); show(n, true); }
+  }
+});
+
+/* ================= Roteamento ================= */
+var views = { home: "v-home", prompt: "v-pr", dims: "v-dims", map: "v-map", analise: "v-an" };
+var navOf = { home: "home", prompt: "prompt", dims: "comp", map: "comp", analise: "analise" };
+var lastView = null;
+function showView(name) {
+  Object.keys(views).forEach(function (k) { document.getElementById(views[k]).hidden = k !== name; });
+  document.querySelectorAll("[data-nav]").forEach(function (a) { a.classList.toggle("active", a.dataset.nav === navOf[name]); });
+  var v = document.getElementById(views[name]);
+  if (lastView !== name) { v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter"); }
+  lastView = name;
+}
+function route() {
+  var h = location.hash.replace("#", "");
+  closePanel();
+  if (MAPS[h]) {
+    showView("map"); renderMap(h);
+    window.scrollTo(0, 0);
+    document.title = "Mapa " + (MAP_KEYS.indexOf(h) + 1) + " · Do roteiro ao insight";
+    return;
+  }
+  if (h === "dimensoes") { showView("dims"); renderClouds(); window.scrollTo(0, 0); document.title = "Competências · Do roteiro ao insight"; return; }
+  if (h === "prompt") { showView("prompt"); showComp(cIdx, false); window.scrollTo(0, 0); document.title = "O prompt · Do roteiro ao insight"; return; }
+  if (h === "analise" || h === "analise-roteiros" || h === "analise-insights") {
+    var np = h === "analise-insights" ? "insights" : h === "analise-roteiros" ? "roteiros" : part;
+    showView("analise"); renderPart(np); window.scrollTo(0, 0);
+    document.title = (np === "roteiros" ? "Roteiros" : "Insights") + " · Análise da IA · Do roteiro ao insight"; return;
+  }
+  showView("home"); updateHomeMeters();
+  document.title = "Do roteiro ao insight: até onde delegar à IA";
+  if (h === "percurso") {
+    var p = document.getElementById("percurso");
+    requestAnimationFrame(function () { p.scrollIntoView({ behavior: "smooth" }); });
+  } else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+renderPart("roteiros");
+route();
+</script>
+</body>
+</html>
