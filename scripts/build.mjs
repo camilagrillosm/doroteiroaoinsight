@@ -67,7 +67,14 @@ async function encrypt(plain) {
   return { v: 1, iter: ITERATIONS, salt: b64(salt), iv: b64(iv), ct: b64(ct) };
 }
 
-const site = readFileSync(join(ROOT, "index.html"), "utf8");
+const source = readFileSync(join(ROOT, "index.html"), "utf8");
+
+// A CSP do index.html é retirada do conteúdo criptografado: depois de decifrado, ele é escrito no
+// mesmo documento da página de acesso, cuja CSP já vale para tudo. Uma segunda CSP ali seria
+// ignorada pelo navegador e só geraria um aviso no console.
+const CSP_META = /<meta http-equiv="Content-Security-Policy" content="[^"]*">\n?/;
+if (!CSP_META.test(source)) throw new Error("A meta tag de CSP não foi encontrada no index.html.");
+const site = source.replace(CSP_META, "");
 const template = readFileSync(join(ROOT, "gate", "template.html"), "utf8");
 
 let page = template
