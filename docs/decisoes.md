@@ -34,3 +34,10 @@ Cada decisão relevante do projeto entra aqui, com data, o que foi decidido e po
 
 - Removido o "lembrar a senha nesta aba" (`sessionStorage`). Abas duplicadas copiavam a chave e abriam o site
   sem senha. Agora a senha é pedida sempre que a página carrega; a navegação interna continua livre.
+
+## 2026-12-15: Página de senha removida
+
+- A pedido da dona do projeto, o site voltou a ser público, sem senha. Saíram `gate/` e `scripts/build.mjs`,
+  e o workflow volta a publicar o `index.html` direto. As demais proteções (CSP, fontes próprias,
+  workflow com permissões mínimas) continuam.
+- O secret `SITE_PASSWORD` deixou de ser usado e pode ser apagado.
